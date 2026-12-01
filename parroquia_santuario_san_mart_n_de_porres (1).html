@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parroquia Santuario San Martín de Porres | Vicaría 2 - Diócesis de Carabayllo</title>
+    <meta name="description" content="Sitio web oficial de la Parroquia Santuario San Martín de Porres, Vicaría 2 de la Diócesis de Carabayllo. Inaugurada el 15 de Julio de 1962.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        parish: {
+                            burgundy: '#5B1424',
+                            darkBurgundy: '#3B0A15',
+                            gold: '#D4AF37',
+                            lightGold: '#F4E6B8',
+                            cream: '#FAF8F5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(59, 10, 21, 0.94) 0%, rgba(91, 20, 36, 0.88) 55%, rgba(28, 25, 23, 0.92) 100%),
+                        url('https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) rotate(-1deg); opacity: 1; }
+            25% { transform: scaleY(1.08) rotate(1.5deg); opacity: 0.92; }
+            50% { transform: scaleY(0.95) rotate(-1.5deg); opacity: 0.98; }
+            75% { transform: scaleY(1.05) rotate(1deg); opacity: 0.94; }
+        }
+        .candle-flame {
+            animation: flicker 1.8s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .music-playing-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #D4AF37;
+            animation: pulse-ring 1.8s infinite;
+        }
+        .calendar-day-header {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #78716c;
+            text-align: center;
+            padding: 6px 0;
+        }
+        .calendar-day-cell {
+            min-height: 44px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 4px 2px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .calendar-day-cell:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.96);
+        }
+    </style>
+</head>
+<body class="bg-parish-cream text-stone-800 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden selection:bg-parish-gold selection:text-parish-darkBurgundy">
+
+    <!-- MAIN NAVIGATION NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-stone-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 py-2 gap-2">
+                <!-- Official Parish Name & Brand -->
+                <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-parish-burgundy text-parish-gold flex items-center justify-center font-cinzel font-bold text-lg sm:text-2xl shadow-lg border-2 border-parish-gold group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-solid fa-cross"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block font-cinzel font-bold text-sm sm:text-xl text-parish-burgundy leading-tight truncate">
+                            Parroquia Santuario San Martín de Porres
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] text-stone-500 uppercase tracking-wider font-semibold truncate">
+                            Vicaría 2 • Diócesis de Carabayllo
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden xl:flex items-center space-x-5 text-sm font-semibold text-stone-700">
+                    <a href="#historia" class="hover:text-parish-burgundy transition-colors">Historia</a>
+                    <a href="#grupos" class="hover:text-parish-burgundy transition-colors">Grupos</a>
+                    <a href="#calendario" class="hover:text-parish-burgundy transition-colors">Calendario</a>
+                    <a href="#musica" class="hover:text-parish-burgundy transition-colors">Música</a>
+                    <a href="#galeria" class="hover:text-parish-burgundy transition-colors">Galería</a>
+                    <a href="#preguntas" class="hover:text-parish-burgundy transition-colors">FAQ</a>
+                    <a href="#ubicacion" class="hover:text-parish-burgundy transition-colors">Ubicación</a>
+                </div>
+
+                <!-- Social & WhatsApp Action Buttons -->
+                <div class="hidden md:flex items-center gap-2.5 shrink-0">
+                    <a href="https://www.facebook.com/share/1KF7jHyFeZ/" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow transition-all hover:scale-105"
+                       title="Facebook Oficial de la Parroquia">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/parroquiasantuario_smp?fqnt=aHZkYml2c3M0NXBv" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 hover:opacity-90 text-white flex items-center justify-center shadow transition-all hover:scale-105"
+                       title="Instagram Oficial de la Parroquia">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://wa.me/51904312189?text=Paz%20y%20Bien,%20me%20comunico%20con%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-md transition-all hover:shadow-lg">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>904 312 189</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl text-stone-700 hover:bg-stone-100 focus:outline-none shrink-0" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-stone-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#historia" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Historia Cronológica</a>
+            <a href="#grupos" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Grupos Parroquiales</a>
+            <a href="#calendario" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Calendario Litúrgico</a>
+            <a href="#musica" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Cantoral y Música</a>
+            <a href="#galeria" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Galería Fotográfica</a>
+            <a href="#preguntas" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Preguntas Frecuentes</a>
+            <a href="#ubicacion" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Ubicación y Mapa</a>
+            <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
+                <a href="https://www.facebook.com/share/1KF7jHyFeZ/" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white font-bold py-3 rounded-xl shadow">
+                    <i class="fa-brands fa-facebook-f text-lg"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/parroquiasantuario_smp?fqnt=aHZkYml2c3M0NXBv" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold py-3 rounded-xl shadow">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://wa.me/51904312189?text=Paz%20y%20Bien,%20quisiera%20informaci%C3%B3n%20de%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres."
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex-1 flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold py-3 rounded-xl shadow">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>WhatsApp: 904 312 189</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="inicio" class="hero-bg text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-white/10 backdrop-blur-md border border-parish-gold/40 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-parish-lightGold">
+                        <i class="fa-solid fa-church text-parish-gold"></i>
+                        <span>Vicaría 2 • Diócesis de Carabayllo • Desde el 15 de Julio de 1962</span>
+                    </div>
+
+                    <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Parroquia Santuario <br class="hidden sm:inline">
+                        <span class="text-parish-gold">San Martín de Porres</span>
+                    </h1>
+
+                    <p class="text-stone-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Un hogar espiritual de oración, caridad y fraternidad al servicio del pueblo de Dios. Siguiendo las huellas de humildad y entrega de Fray Martín, te invitamos a vivir tu fe en comunidad.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start pt-2">
+                        <a href="#grupos" class="inline-flex items-center justify-center gap-2.5 bg-parish-gold hover:bg-amber-400 text-parish-darkBurgundy font-bold px-7 py-4 rounded-2xl shadow-xl transition-all hover:scale-[1.02]">
+                            <i class="fa-solid fa-people-group"></i>
+                            <span>Explorar Grupos Parroquiales</span>
+                        </a>
+                        <a href="#calendario" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-7 py-4 rounded-2xl backdrop-blur-sm transition-all">
+                            <i class="fa-regular fa-calendar-days text-parish-gold"></i>
+                            <span>Calendario Litúrgico</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Image-Only News Carousel + Next Mass Card -->
+                <div class="lg:col-span-5 space-y-5 min-w-0 w-full">
+                    <!-- ÚLTIMAS NOVEDADES (CARRUSEL SOLO DE IMÁGENES PARA GITHUB) -->
+                    <div class="glass-card bg-stone-900/85 rounded-3xl p-4 sm:p-5 text-white shadow-2xl border border-parish-gold/40 relative overflow-hidden w-full">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] uppercase font-bold tracking-wider text-parish-gold flex items-center gap-2">
+                                <i class="fa-solid fa-images text-amber-400"></i>
+                                <span>Últimas Novedades</span>
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="prevNewsSlide()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-parish-gold hover:text-stone-950 text-white flex items-center justify-center transition-colors text-xs" aria-label="Imagen anterior">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button onclick="nextNewsSlide()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-parish-gold hover:text-stone-950 text-white flex items-center justify-center transition-colors text-xs" aria-label="Siguiente imagen">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="news-carousel-viewport" class="overflow-hidden rounded-2xl relative touch-pan-y w-full aspect-[16/9] bg-stone-950 border border-stone-700/80">
+                            <div id="news-carousel-track" class="flex h-full transition-transform duration-500 ease-out">
+                                <div class="w-full h-full shrink-0">
+                                    <img src="assets/novedades/novedad1.jpg"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/800x450/5B1424/D4AF37?text=Novedad+1+(assets/novedades/novedad1.jpg)';"
+                                         alt="Novedad Parroquial 1" class="w-full h-full object-cover">
+                                </div>
+                                <div class="w-full h-full shrink-0">
+                                    <img src="assets/novedades/novedad2.jpg"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/800x450/065f46/ffffff?text=Novedad+2+(assets/novedades/novedad2.jpg)';"
+                                         alt="Novedad Parroquial 2" class="w-full h-full object-cover">
+                                </div>
+                                <div class="w-full h-full shrink-0">
+                                    <img src="assets/novedades/novedad3.jpg"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/800x450/1e3a8a/D4AF37?text=Novedad+3+(assets/novedades/novedad3.jpg)';"
+                                         alt="Novedad Parroquial 3" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center gap-1.5 mt-3" id="news-carousel-dots">
+                            <button onclick="goToNewsSlide(0)" class="news-dot w-5 h-1.5 rounded-full bg-parish-gold transition-all" aria-label="Imagen 1"></button>
+                            <button onclick="goToNewsSlide(1)" class="news-dot w-2 h-1.5 rounded-full bg-white/30 transition-all" aria-label="Imagen 2"></button>
+                            <button onclick="goToNewsSlide(2)" class="news-dot w-2 h-1.5 rounded-full bg-white/30 transition-all" aria-label="Imagen 3"></button>
+                        </div>
+                    </div>
+
+                    <!-- Next Mass Dynamic Card -->
+                    <div class="glass-card bg-stone-900/80 rounded-3xl p-5 sm:p-7 text-white shadow-2xl border border-parish-gold/30 w-full">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-3.5 mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span class="text-xs uppercase font-bold tracking-wider text-parish-lightGold">Horario Eucarístico</span>
+                            </div>
+                            <span id="live-clock" class="text-xs font-mono bg-white/10 px-2.5 py-1 rounded-lg text-parish-gold">--:--:--</span>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <div>
+                                <p class="text-xs text-stone-300">Próxima Santa Misa en el Santuario:</p>
+                                <h3 id="next-mass-label" class="font-cinzel text-xl sm:text-2xl font-bold text-parish-gold mt-0.5">Cargando horario...</h3>
+                                <p id="next-mass-countdown" class="text-xs text-emerald-300 font-medium mt-1">Calculando tiempo restante...</p>
+                            </div>
+
+                            <div class="bg-white/5 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm border border-white/10">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-stone-300">Lunes a Sábado:</span>
+                                    <span class="font-semibold text-white text-right">7:00 AM • 7:00 PM</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-stone-300">Domingos:</span>
+                                    <span class="font-semibold text-parish-gold text-right">7:00 AM • 11:00 AM • 7:00 PM</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-stone-300">Despacho Parroquial:</span>
+                                    <span class="font-semibold text-white text-right">Lun - Sáb (9 AM - 1 PM / 4 - 7 PM)</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-1 flex gap-2.5">
+                                <a href="#velas" class="flex-1 text-center bg-parish-gold/20 hover:bg-parish-gold/30 text-parish-lightGold border border-parish-gold/40 py-2.5 rounded-xl text-xs font-bold transition-colors">
+                                    <i class="fa-solid fa-fire-flame-curved mr-1 text-parish-gold"></i> Encender Vela
+                                </a>
+                                <a href="#ubicacion" class="flex-1 text-center bg-white/10 hover:bg-white/20 text-white py-2.5 rounded-xl text-xs font-bold transition-colors">
+                                    <i class="fa-solid fa-location-dot mr-1 text-parish-gold"></i> Juan XXIII 309
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CHRONOLOGICAL HISTORY SECTION -->
+    <section id="historia" class="py-16 sm:py-24 bg-white border-b border-stone-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/50 px-3.5 py-1.5 rounded-full">
+                    Memoria y Legado Histórico • Vicaría 2 de la Diócesis de Carabayllo
+                </span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-stone-900 mt-4">
+                    Historia Cronológica de Nuestro Santuario
+                </h2>
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-parish-gold"></span>
+                    <i class="fa-solid fa-cross text-parish-gold text-xs"></i>
+                    <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-parish-gold"></span>
+                </div>
+                <p class="text-stone-600 text-base leading-relaxed">
+                    La edificación de nuestra casa parroquial es testimonio vivo de fe perseverante, trabajo comunitario y generosidad ejemplar desde sus primeros cimientos hasta su solemne bendición el 15 de Julio de 1962.
+                </p>
+            </div>
+
+            <!-- Interactive Chronological Timeline -->
+            <div class="relative space-y-6 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-parish-gold before:via-parish-burgundy before:to-parish-gold">
+                <!-- Paso 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-parish-burgundy text-parish-gold shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 font-bold text-xs">1</div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-parish-cream p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-md transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-parish-burgundy">Etapa 1 • Visión y Diseño Arquitectónico</span>
+                        <h3 class="font-cinzel text-lg font-bold text-stone-900 mt-1">El Padre Murphy, Fernando Belaúnde Terry y los Planos Gratuitos</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mt-2">
+                            <strong>Fernando Belaúnde Terry</strong>, quien después de haber escuchado al <strong>Padre Murphy</strong> y convencido de la gran obra que se había proyectado en realizar, le presentó al Decano de la Facultad de Arquitectura de la misma Universidad, <strong>Luis Ortiz de Zevallos</strong>, quien hizo el diseño y los planos gratuitamente, lo que fue un gran ahorro para el proyecto trazado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-parish-burgundy text-parish-gold shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 font-bold text-xs">2</div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-parish-cream p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-md transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-parish-burgundy">Etapa 2 • Preparación del Terreno</span>
+                        <h3 class="font-cinzel text-lg font-bold text-stone-900 mt-1">El Trabajo Incansable de la Cofradía de Caballeros</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mt-2">
+                            La <strong>Cofradía de Caballeros San Martín de Porres</strong> tuvo una gran participación en la construcción del Complejo Parroquial, pues los fines de semana venían con su carretilla, pico y pala para remover y nivelar el terreno, dejándolo apto para la ceremonia de colocar la primera piedra.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-parish-burgundy text-parish-gold shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 font-bold text-xs">3</div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-parish-cream p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-md transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-parish-burgundy">Etapa 3 • Colocación de la Primera Piedra</span>
+                        <h3 class="font-cinzel text-lg font-bold text-stone-900 mt-1">El Padre Juan O'Connell y el Padrinazgo de Dos Niños</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mt-2">
+                            Fue nuestro siempre recordado <strong>Padre Juan O'Connell</strong>, Párroco de turno, quien dispuso que los padrinos sean dos niños, y escogió a un niño negrito como Martín de Porres y a una niña de la Comunidad, quienes fueron los Padrinos de la Colocación de la Primera Piedra.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-parish-burgundy text-parish-gold shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 font-bold text-xs">4</div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-parish-cream p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-md transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-parish-burgundy">Etapa 4 • Esfuerzo Comunitario</span>
+                        <h3 class="font-cinzel text-lg font-bold text-stone-900 mt-1">El Comité Pro Templo y la Unión de los Devotos</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mt-2">
+                            Para la continuación de la construcción se contó con el apoyo de la Comunidad y de los grupos parroquiales, para lo cual se nombró un <strong>“Comité Pro Templo”</strong>, y se hicieron infinidad de gestiones para conseguir donaciones de las entidades públicas y privadas; se realizaron algunas kermeses y rifas; es así como fue culminándose con la participación de muchos devotos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Paso 5 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-parish-gold text-parish-darkBurgundy shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 font-bold text-xs">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-parish-burgundy text-white p-6 rounded-3xl border-2 border-parish-gold shadow-lg">
+                        <span class="text-xs font-bold uppercase tracking-wider text-parish-gold">15 de Julio de 1962 • Solemne Inauguración</span>
+                        <h3 class="font-cinzel text-lg font-bold text-white mt-1">Bendición del Santuario Parroquial</h3>
+                        <p class="text-stone-200 text-sm leading-relaxed mt-2">
+                            Fue bendecido en una Ceremonia muy emotiva, el <strong>15 de Julio de 1962</strong>, en que fueron los Padrinos el Señor Presidente de la República <strong>Dr. Manuel Prado Ugarteche</strong> y su esposa la señora <strong>Clorinda Málaga de Prado</strong>. Desde entonces, irradiamos fe en la Vicaría 2 de la Diócesis de Carabayllo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASTORAL GROUPS PORTAL (5 ÁREAS PASTORALES / 10 GRUPOS) -->
+    <section id="grupos" class="py-16 sm:py-24 bg-parish-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/50 px-3.5 py-1.5 rounded-full">
+                    Comunidades Vivas • Organización Pastoral
+                </span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-stone-900 mt-4">
+                    Nuestros Grupos y Movimientos Parroquiales
+                </h2>
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-parish-gold"></span>
+                    <i class="fa-solid fa-cross text-parish-gold text-xs"></i>
+                    <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-parish-gold"></span>
+                </div>
+                <p class="text-stone-600 text-base">
+                    Organizados en nuestras 5 Áreas Pastorales al servicio del Evangelio. Conoce sus horarios y accede directamente a sus sitios web oficiales.
+                </p>
+            </div>
+
+            <!-- Filter & Search Controls -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-10 bg-white p-4 rounded-3xl shadow-sm border border-stone-200/80">
+                <div class="flex flex-wrap justify-center gap-2" id="category-filters">
+                    <button data-filter="all" class="filter-btn active bg-parish-burgundy text-white px-4 py-2 rounded-xl text-xs font-bold transition-all">Todos (11)</button>
+                    <button data-filter="liturgica" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">I. Pastoral Litúrgica</button>
+                    <button data-filter="profetica" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">II. Pastoral Profética</button>
+                    <button data-filter="juvenil" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">III. Pastoral Juvenil</button>
+                    <button data-filter="movimientos" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">IV. Movimientos</button>
+                    <button data-filter="piedad" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">V. Piedad Popular</button>
+                </div>
+
+                <div class="relative w-full md:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                    <input type="text" id="group-search" placeholder="Buscar grupo parroquial..."
+                           class="w-full pl-10 pr-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-parish-gold">
+                </div>
+            </div>
+
+            <!-- Groups Grid -->
+            <div id="groups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. LITURGIA (I. Pastoral Litúrgica) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="liturgica" data-name="liturgia lectores proclamadores altar celebracion">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-600 via-parish-gold to-amber-500"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-1 rounded-full">I. Pastoral Litúrgica</span>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border-2 border-amber-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/liturgia.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/fef3c7/d97706?text=LIT';" alt="Logo Liturgia" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Liturgia</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Proclamadores de la Palabra, ministros de hospitalidad y equipo encargado del decoro del altar y las celebraciones eucarísticas.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Liturgia', 'https://parroquiasanmartindeporres.github.io/liturgia/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('liturgia')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. MONAGUILLOS (I. Pastoral Litúrgica) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="liturgica" data-name="monaguillos acolitos altar servicio misa">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-600 via-parish-gold to-amber-500"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-1 rounded-full">I. Pastoral Litúrgica</span>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border-2 border-amber-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/monaguillos.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/fef3c7/d97706?text=MON';" alt="Logo Monaguillos" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Monaguillos</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-3">Niños y jóvenes (7 a 20 años) que sirven con alegría y reverencia en el altar durante la Santa Misa.</p>
+                        <p class="text-xs font-semibold text-parish-burgundy mb-4"><i class="fa-regular fa-clock mr-1 text-parish-gold"></i> Domingos, 5:00 p. m.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="https://santuario-san-martin-de-porres.github.io/Monaguillos-de-la-Parroquia-Santuario-San-Martin-de-Porres-/#inscripcion" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('monaguillos')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. COROS PARROQUIALES (I. Pastoral Litúrgica) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="liturgica" data-name="coros parroquiales musica canto ministerio alabanza">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-600 via-parish-gold to-amber-500"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-1 rounded-full">I. Pastoral Litúrgica</span>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border-2 border-amber-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/coros.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/fef3c7/d97706?text=CORO';" alt="Logo Coros Parroquiales" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Coros Parroquiales</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Ministerios de música litúrgica que elevan el alma de la asamblea a Dios a través del canto sagrado y los instrumentos.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Coros Parroquiales', 'https://parroquiasanmartindeporres.github.io/coros-parroquiales/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('coros')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. MINISTROS EXTRAORDINARIOS DE LA SAGRADA COMUNIÓN (I. Pastoral Litúrgica) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="liturgica" data-name="ministros extraordinarios de la sagrada comunion eucaristia enfermos altar">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-600 via-parish-gold to-amber-500"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-1 rounded-full">I. Pastoral Litúrgica</span>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 border-2 border-amber-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/ministros-comunion.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/fef3c7/d97706?text=MESC';" alt="Logo Ministros Extraordinarios de la Sagrada Comunión" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-lg font-bold text-stone-900 mb-2 leading-snug">Ministros Extraordinarios de la Sagrada Comunión</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-3">Servidores laicos instituidos para distribuir el Cuerpo de Cristo en la Santa Misa y llevar la Comunión a los enfermos.</p>
+                        <div class="text-xs font-semibold text-parish-burgundy space-y-1 mb-4">
+                            <p><i class="fa-regular fa-clock mr-1 text-parish-gold"></i> Formación: Domingos 5:00 p. m.</p>
+                            <p><i class="fa-regular fa-calendar mr-1 text-parish-gold"></i> Reunión: Último miércoles de cada mes 5:00 p. m.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Ministros Extraordinarios de la Sagrada Comunión', 'https://parroquiasanmartindeporres.github.io/ministros-comunion/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('ministros_comunion')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Requisitos y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. CATEQUESIS FAMILIAR (II. Pastoral Profética / Catequética) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-sky-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="profetica" data-name="catequesis familiar catefa primera comunion ninos padres">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-600 via-blue-500 to-sky-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-800 bg-sky-100/80 border border-sky-200 px-3 py-1 rounded-full">II. Pastoral Profética</span>
+                            <div class="w-14 h-14 rounded-2xl bg-sky-50 border-2 border-sky-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/catequesis-familiar.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/e0f2fe/0284c7?text=CATEFA';" alt="Logo Catequesis Familiar" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Catequesis Familiar</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-3">Preparación sacramental para la Primera Comunión integrando a niños y padres de familia en el camino de la fe.</p>
+                        <p class="text-xs font-semibold text-sky-800 mb-4"><i class="fa-regular fa-clock mr-1 text-sky-600"></i> Domingos · 8:30 a. m.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Catequesis Familiar', 'https://parroquiasanmartindeporres.github.io/catequesis-familiar/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('catequesis_familiar')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-sky-50 text-stone-700 hover:text-sky-900 font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. CATEQUESIS DE CONFIRMACIÓN (II. Pastoral Profética / Catequética) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-orange-200 hover:border-orange-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="profetica" data-name="catequesis de confirmacion ccj jovenes espiritu santo">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-600 via-amber-500 to-orange-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-800 bg-orange-100/90 border border-orange-200 px-3 py-1 rounded-full">II. Pastoral Profética</span>
+                            <div class="w-14 h-14 rounded-2xl bg-orange-50 border-2 border-orange-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/confirmacion.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/ffedd5/ea580c?text=CCJ';" alt="Logo Catequesis de Confirmación" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Catequesis de Confirmación</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-3">Acompañamiento juvenil en la fe para recibir la plenitud del Espíritu Santo y el compromiso misionero.</p>
+                        <p class="text-xs font-semibold text-orange-700 mb-4"><i class="fa-regular fa-clock mr-1 text-orange-500"></i> Domingos · 9:25 a. m.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="https://ccj-pssmp.github.io/catequesis-de-confirmacion-juvenil/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-bold py-3 px-4 rounded-xl text-xs shadow-md transition-all">
+                            <i class="fa-solid fa-globe text-orange-200"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('confirmacion')" class="w-full inline-flex items-center justify-center gap-2 bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 7. PASTORAL JUVENIL (III. Pastoral Juvenil) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-teal-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="juvenil" data-name="pastoral juvenil pj jovenes encuentro cristo">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-600 via-emerald-500 to-teal-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800 bg-teal-100/80 border border-teal-200 px-3 py-1 rounded-full">III. Pastoral Juvenil</span>
+                            <div class="w-14 h-14 rounded-2xl bg-teal-50 border-2 border-teal-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/pastoral-juvenil.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/ccfbf1/0d9488?text=PJ';" alt="Logo Pastoral Juvenil" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Pastoral Juvenil</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Comunidad dinámica de jóvenes que comparten amistad cristiana, formación, alegría y acción solidaria.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Pastoral Juvenil', 'https://parroquiasanmartindeporres.github.io/pastoral-juvenil/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('pastoral_juvenil')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-teal-50 text-stone-700 hover:text-teal-900 font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8. LEGIÓN DE MARÍA (IV. Movimientos Apostólicos y de Espiritualidad) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-indigo-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="movimientos" data-name="legion de maria rosario virgen apostolado">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-blue-500 to-indigo-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100/80 border border-indigo-200 px-3 py-1 rounded-full">IV. Movimientos Apostólicos</span>
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 border-2 border-indigo-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/legion-maria.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/e0e7ff/4338ca?text=LM';" alt="Logo Legión de María" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Legión de María</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Apostolado mariano dedicado al rezo del Santo Rosario, visita a los enfermos y evangelización hogar por hogar.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Legión de María', 'https://parroquiasanmartindeporres.github.io/legion-de-maria/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('legion')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-indigo-50 text-stone-700 hover:text-indigo-900 font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 9. RENOVACIÓN CARISMÁTICA CATÓLICA (RCC) (IV. Movimientos Apostólicos) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-red-200 hover:border-red-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="movimientos" data-name="rcc renovacion carismatica catolica alabanza oracion">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-600 via-rose-500 to-red-500"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-red-800 bg-red-100/90 border border-red-200 px-3 py-1 rounded-full">IV. Movimientos Apostólicos</span>
+                            <div class="w-14 h-14 rounded-2xl bg-red-50 border-2 border-red-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/rcc.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/fee2e2/dc2626?text=RCC';" alt="Logo RCC" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Renovación Carismática Católica (RCC)</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Asambleas de alabanza, oración comunitaria, intercesión y renovación espiritual en la gracia del Espíritu Santo.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="https://santuario-san-martin-de-porres.github.io/G.O-SMP/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-3 px-4 rounded-xl text-xs shadow-md transition-all">
+                            <i class="fa-solid fa-globe text-red-200"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('rcc')" class="w-full inline-flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-800 font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. PASTORAL JUVENIL (III. Pastoral Juvenil) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="juvenil" data-name="pastoral juvenil pj jovenes encuentro cristo">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-600 via-amber-500 to-orange-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-800 bg-orange-100/80 border border-orange-200 px-3 py-1 rounded-full">III. Pastoral Juvenil</span>
+                            <div class="w-14 h-14 rounded-2xl bg-orange-50 border-2 border-orange-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/pastoral-juvenil.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/ffedd5/ea580c?text=PJ';" alt="Logo Pastoral Juvenil" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Pastoral Juvenil</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Comunidad dinámica de jóvenes que comparten amistad cristiana, formación, alegría y acción solidaria.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Pastoral Juvenil', 'https://parroquiasanmartindeporres.github.io/pastoral-juvenil/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('pastoral_juvenil')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 7. LEGIÓN DE MARÍA (IV. Movimientos Apostólicos y de Espiritualidad) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="movimientos" data-name="legion de maria rosario virgen apostolado">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-blue-500 to-indigo-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100/80 border border-indigo-200 px-3 py-1 rounded-full">IV. Movimientos Apostólicos</span>
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 border-2 border-indigo-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/legion-maria.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/e0e7ff/4338ca?text=LM';" alt="Logo Legión de María" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Legión de María</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Apostolado mariano dedicado al rezo del Santo Rosario, visita a los enfermos y evangelización hogar por hogar.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Legión de María', 'https://parroquiasanmartindeporres.github.io/legion-de-maria/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('legion')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8. RENOVACIÓN CARISMÁTICA CATÓLICA (RCC) (IV. Movimientos Apostólicos) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border-2 border-parish-gold/70 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="movimientos" data-name="rcc renovacion carismatica catolica alabanza oracion">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-parish-burgundy via-parish-gold to-parish-burgundy"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-parish-burgundy bg-parish-lightGold/70 border border-parish-gold/60 px-3 py-1 rounded-full">IV. Movimientos • Web Oficial</span>
+                            <div class="w-14 h-14 rounded-2xl bg-rose-50 border-2 border-parish-gold/60 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/rcc.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/5B1424/D4AF37?text=RCC';" alt="Logo RCC" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Renovación Carismática Católica (RCC)</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Asambleas de alabanza, oración comunitaria, intercesión y renovación espiritual en la gracia del Espíritu Santo.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="https://santuario-san-martin-de-porres.github.io/G.O-SMP/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-md transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('rcc')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 9. RETIROS JUAN XXIII (IV. Movimientos Apostólicos) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="movimientos" data-name="retiros juan xxiii movimiento espiritualidad conversion">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 border border-emerald-200 px-3 py-1 rounded-full">IV. Movimientos Apostólicos</span>
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/juan-xxiii.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/d1fae5/059669?text=J23';" alt="Logo Retiros Juan XXIII" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Retiros Juan XXIII</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Movimiento apostólico que promueve el encuentro personal con Cristo y la fraternidad cristiana activa.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Retiros Juan XXIII', 'https://parroquiasanmartindeporres.github.io/juan-xxiii/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('juan23')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 10. COFRADÍAS Y HERMANDADES (V. Piedad Popular) -->
+                <div class="group-card relative bg-white rounded-3xl p-6 shadow-md border border-stone-200/90 hover:border-parish-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" data-category="piedad" data-name="cofradia de caballeros hermandades procesion san martin piedad popular">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-700 via-purple-500 to-purple-400"></div>
+                    <div>
+                        <div class="flex justify-between items-start gap-3 mb-4 pt-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100/80 border border-purple-200 px-3 py-1 rounded-full">V. Piedad Popular</span>
+                            <div class="w-14 h-14 rounded-2xl bg-purple-50 border-2 border-purple-200/80 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                                <img src="assets/logos/cofradia.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/f3e8ff/7e22ce?text=COF';" alt="Logo Cofradías y Hermandades" class="w-full h-full object-contain rounded-xl">
+                            </div>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold text-stone-900 mb-2">Cofradías y Hermandades</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-5">Custodios históricos de la devoción a San Martín de Porres y el Señor de los Milagros, organizando cultos y procesiones.</p>
+                    </div>
+                    <div class="space-y-2.5 pt-4 border-t border-stone-100">
+                        <a href="#grupos" onclick="openWebLink(event, 'Cofradías y Hermandades', 'https://parroquiasanmartindeporres.github.io/cofradias-hermandades/')" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-parish-burgundy to-parish-darkBurgundy hover:from-parish-darkBurgundy hover:to-parish-burgundy text-white font-bold py-3 px-4 rounded-xl text-xs shadow-sm transition-all">
+                            <i class="fa-solid fa-globe text-parish-gold"></i><span>Visitar Página Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button onclick="openGroupModal('cofradia')" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-amber-50 text-stone-700 hover:text-parish-burgundy font-semibold py-2.5 px-4 rounded-xl text-xs transition-colors">
+                            <i class="fa-solid fa-circle-info"></i><span>Ver Informes y Horarios</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL ANNUAL LITURGICAL CALENDAR WITH DAY-BY-DAY ACCURATE COLOR LOGIC -->
+    <section id="calendario" class="py-16 sm:py-24 bg-white border-t border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/50 px-3.5 py-1.5 rounded-full">
+                    Año Litúrgico • Santoral y Solemnidades
+                </span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-stone-900 mt-4">
+                    Calendario Litúrgico Parroquial
+                </h2>
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-parish-gold"></span>
+                    <i class="fa-solid fa-cross text-parish-gold text-xs"></i>
+                    <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-parish-gold"></span>
+                </div>
+                <p class="text-stone-600 text-base">
+                    Cada día del calendario refleja el color exacto de la liturgia de la Iglesia (Verde, Morado, Blanco/Dorado o Rojo), señalando automáticamente la fecha de hoy.
+                </p>
+            </div>
+
+            <!-- Interactive Calendar Card -->
+            <div id="liturgical-card" class="rounded-3xl border-2 border-emerald-600 bg-white shadow-xl overflow-hidden transition-colors duration-500">
+                <!-- Dynamic Color Header -->
+                <div id="liturgical-header" class="bg-emerald-700 text-white p-5 sm:p-8 flex flex-col md:flex-row justify-between items-center gap-4 transition-colors duration-500">
+                    <div class="flex items-center gap-4 text-center md:text-left">
+                        <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shrink-0 border border-white/25">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                                <span id="liturgical-season-badge" class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                                    Tiempo Litúrgico
+                                </span>
+                                <span id="today-live-badge" class="text-xs font-bold bg-white text-stone-900 px-3 py-1 rounded-full shadow-sm">
+                                    Hoy: --
+                                </span>
+                            </div>
+                            <h3 id="calendar-month-title" class="font-cinzel text-2xl sm:text-3xl font-bold mt-1.5">
+                                Noviembre 2026
+                            </h3>
+                            <p id="month-catholic-theme" class="text-xs sm:text-sm text-white/95 font-medium mt-0.5">
+                                Mes de San Martín de Porres y Todos los Santos
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation & Color Legend -->
+                    <div class="flex flex-col items-center md:items-end gap-3">
+                        <div class="flex flex-wrap justify-center items-center gap-2">
+                            <button onclick="prevMonth()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" aria-label="Mes anterior">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button onclick="goToToday()" class="px-4 py-2 rounded-xl bg-white text-stone-900 hover:bg-stone-100 text-xs font-bold transition-colors shadow">
+                                Ir a Hoy
+                            </button>
+                            <button onclick="nextMonth()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" aria-label="Mes siguiente">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2 text-[11px] font-semibold">
+                            <span class="inline-flex items-center gap-1 bg-black/25 px-2.5 py-0.5 rounded-full"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Ordinario</span>
+                            <span class="inline-flex items-center gap-1 bg-black/25 px-2.5 py-0.5 rounded-full"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Adviento/Cuaresma</span>
+                            <span class="inline-flex items-center gap-1 bg-black/25 px-2.5 py-0.5 rounded-full"><span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span> Solemnidad</span>
+                            <span class="inline-flex items-center gap-1 bg-black/25 px-2.5 py-0.5 rounded-full"><span class="w-2.5 h-2.5 rounded-full bg-red-400"></span> Mártires/Pentecostés</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colorful Liturgical Season Explanation Banner -->
+                <div id="liturgical-season-explanation" class="bg-purple-50 border-b border-purple-200 px-5 sm:px-8 py-5 transition-colors duration-500">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                        <div class="lg:col-span-8 flex items-start gap-3.5">
+                            <div id="season-exp-icon" class="w-11 h-11 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-lg shrink-0 mt-0.5 shadow-sm">
+                                <i class="fa-solid fa-dove"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 id="season-exp-title" class="font-cinzel font-bold text-base sm:text-lg text-purple-950">Tiempo Litúrgico</h4>
+                                    <span id="season-exp-duration" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-200 text-purple-900">Duración</span>
+                                </div>
+                                <p id="season-exp-meaning" class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">Significado espiritual...</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-white/80 rounded-2xl p-3.5 border border-black/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-500">¿Qué vivimos como parroquia?</span>
+                            <p id="season-exp-practice" class="text-xs font-semibold text-stone-800 mt-1 leading-relaxed">Práctica cristiana...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar Grid + Month Celebrations Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-7 p-4 sm:p-8 border-b lg:border-b-0 lg:border-r border-stone-200">
+                        <div class="grid grid-cols-7 gap-1 sm:gap-1.5 mb-2">
+                            <div class="calendar-day-header text-red-700">Dom</div>
+                            <div class="calendar-day-header">Lun</div>
+                            <div class="calendar-day-header">Mar</div>
+                            <div class="calendar-day-header">Mié</div>
+                            <div class="calendar-day-header">Jue</div>
+                            <div class="calendar-day-header">Vie</div>
+                            <div class="calendar-day-header">Sáb</div>
+                        </div>
+                        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+                    </div>
+
+                    <div class="lg:col-span-5 p-5 sm:p-8 bg-parish-cream/60 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-cinzel text-lg font-bold text-stone-900 flex items-center gap-2 mb-4">
+                                <i class="fa-solid fa-star text-parish-gold"></i>
+                                <span>Festividades y Santoral de <span id="event-panel-month">Noviembre</span></span>
+                            </h4>
+                            <div id="month-events-list" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-stone-200 flex flex-wrap gap-2">
+                            <button onclick="goToMonth(2)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-100 text-purple-900 hover:bg-purple-200">Cuaresma</button>
+                            <button onclick="goToMonth(3)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200">Semana Santa</button>
+                            <button onclick="goToMonth(6)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-100 text-red-900 hover:bg-red-200">15 Jul Aniversario</button>
+                            <button onclick="goToMonth(9)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-purple-100 text-purple-900 hover:bg-purple-200">Señor de los Milagros</button>
+                            <button onclick="goToMonth(10)" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200">3 Nov San Martín</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARISH MUSIC & HYMN SANCTUARY AREA -->
+    <section id="musica" class="py-16 sm:py-24 bg-stone-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-parish-gold bg-white/10 px-3.5 py-1.5 rounded-full border border-parish-gold/30">
+                    Cantoral Juvenil y Parroquial
+                </span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-4">
+                    Música que Eleva el Corazón a Dios
+                </h2>
+                <p class="text-stone-300 text-base mt-3">
+                    Escucha los cantos que acompañan la vida pastoral de nuestra parroquia y nuestros grupos juveniles.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left: Active Music Player -->
+                <div class="lg:col-span-5 bg-stone-800/90 border border-parish-gold/40 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <div class="flex flex-col items-center text-center">
+                        <div id="music-disc-ring" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-stone-900 border-4 border-parish-gold flex items-center justify-center shadow-2xl mb-5 overflow-hidden">
+                            <img id="current-track-cover" src="assets/musica/cancion1.jpg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/5B1424/D4AF37?text=Hasta+la+Locura';"
+                                 alt="Portada de la canción actual" class="w-full h-full object-cover">
+                        </div>
+
+                        <span id="current-track-tag" class="text-[11px] font-bold uppercase tracking-wider text-parish-gold bg-parish-gold/10 border border-parish-gold/30 px-3 py-1 rounded-full">
+                            1º Catequesis de Confirmación
+                        </span>
+                        <h3 id="current-track-title" class="font-cinzel text-2xl font-bold text-white mt-2.5">Hasta la Locura</h3>
+                        <p id="current-track-subtitle" class="text-sm text-stone-400 mt-1">Banda Huellas</p>
+
+                        <div class="w-full mt-6 space-y-2">
+                            <div class="w-full bg-stone-700 h-2 rounded-full overflow-hidden cursor-pointer" onclick="seekTrack(event)">
+                                <div id="music-progress-bar" class="bg-parish-gold h-full w-0 transition-all duration-200"></div>
+                            </div>
+                            <div class="flex justify-between text-xs font-mono text-stone-400">
+                                <span id="music-current-time">0:00</span>
+                                <span id="music-duration">3:45</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-5 mt-6">
+                            <button onclick="prevTrack()" class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Canto anterior">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button id="play-pause-btn" onclick="togglePlayTrack()" class="w-16 h-16 rounded-full bg-parish-gold hover:bg-amber-400 text-parish-darkBurgundy text-xl flex items-center justify-center shadow-lg transition-transform hover:scale-105" aria-label="Reproducir o pausar">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                            <button onclick="nextTrack()" class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Siguiente canto">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Playlist & Lyrics -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="grid grid-cols-1 gap-3" id="playlist-container"></div>
+
+                    <div class="bg-stone-800/70 border border-stone-700 rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-cinzel text-base font-bold text-parish-gold flex items-center gap-2">
+                                <i class="fa-solid fa-scroll"></i><span>Letra / Referencia</span>
+                            </h4>
+                            <span class="text-xs text-stone-400">Cantoral Parroquial</span>
+                        </div>
+                        <p id="current-track-lyrics" class="text-sm text-stone-200 leading-relaxed whitespace-pre-line italic"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY SECTION (5 SLOTS FOR GITHUB) -->
+    <section id="galeria" class="py-16 sm:py-24 bg-parish-cream border-b border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-12">
+                <div class="text-center md:text-left">
+                    <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/50 px-3.5 py-1.5 rounded-full">
+                        Postales de Fe y Comunidad
+                    </span>
+                    <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-stone-900 mt-3">Galería Fotográfica</h2>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="filterGallery('all', this)" class="gallery-filter-btn bg-parish-burgundy text-white px-4 py-2 rounded-xl text-xs font-bold">Todas (5)</button>
+                    <button onclick="filterGallery('templo', this)" class="gallery-filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-xl text-xs font-semibold">Santuario</button>
+                    <button onclick="filterGallery('festividades', this)" class="gallery-filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-xl text-xs font-semibold">Festividades</button>
+                    <button onclick="filterGallery('pastoral', this)" class="gallery-filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-xl text-xs font-semibold">Vida Pastoral</button>
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="gallery-item group relative rounded-3xl overflow-hidden shadow-md bg-stone-900 aspect-[4/3] cursor-pointer" data-gcat="templo" onclick="openLightbox('assets/galeria/foto1.jpg', 'Nave Principal de la Parroquia Santuario San Martín de Porres')">
+                    <img src="assets/galeria/foto1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x600/5B1424/D4AF37?text=Foto+1+(assets/galeria/foto1.jpg)';" alt="Foto 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-parish-gold">Santuario • Foto 1</span>
+                        <h3 class="font-cinzel text-lg font-bold">Nave Principal del Santuario</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative rounded-3xl overflow-hidden shadow-md bg-stone-900 aspect-[4/3] cursor-pointer" data-gcat="festividades" onclick="openLightbox('assets/galeria/foto2.jpg', 'Solemnidad de San Martín de Porres')">
+                    <img src="assets/galeria/foto2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x600/78350f/F4E6B8?text=Foto+2+(assets/galeria/foto2.jpg)';" alt="Foto 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-parish-gold">Festividades • Foto 2</span>
+                        <h3 class="font-cinzel text-lg font-bold">Fiesta Patronal de Fray Martín</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative rounded-3xl overflow-hidden shadow-md bg-stone-900 aspect-[4/3] cursor-pointer" data-gcat="pastoral" onclick="openLightbox('assets/galeria/foto3.jpg', 'Comunidad Parroquial y Grupos Pastorales')">
+                    <img src="assets/galeria/foto3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e3a8a/ffffff?text=Foto+3+(assets/galeria/foto3.jpg)';" alt="Foto 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-parish-gold">Vida Pastoral • Foto 3</span>
+                        <h3 class="font-cinzel text-lg font-bold">Encuentro de Comunidades</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative rounded-3xl overflow-hidden shadow-md bg-stone-900 aspect-[4/3] cursor-pointer" data-gcat="festividades" onclick="openLightbox('assets/galeria/foto4.jpg', 'Aniversario Parroquial 15 de Julio')">
+                    <img src="assets/galeria/foto4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x600/065f46/D4AF37?text=Foto+4+(assets/galeria/foto4.jpg)';" alt="Foto 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-parish-gold">Festividades • Foto 4</span>
+                        <h3 class="font-cinzel text-lg font-bold">Aniversario 15 de Julio</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative rounded-3xl overflow-hidden shadow-md bg-stone-900 aspect-[4/3] cursor-pointer" data-gcat="pastoral" onclick="openLightbox('assets/galeria/foto5.jpg', 'Juventud y Catequesis del Santuario')">
+                    <img src="assets/galeria/foto5.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x600/4c1d95/F4E6B8?text=Foto+5+(assets/galeria/foto5.jpg)';" alt="Foto 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-parish-gold">Vida Pastoral • Foto 5</span>
+                        <h3 class="font-cinzel text-lg font-bold">Juventud en Misión</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE VIRTUAL CANDLE WALL -->
+    <section id="velas" class="py-16 sm:py-24 bg-stone-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 bg-stone-800/80 border border-stone-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <div class="inline-flex items-center gap-2 text-parish-gold text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-hands-praying"></i><span>Rincón de Oración</span>
+                    </div>
+                    <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-white mb-3">Enciende una Vela Virtual</h2>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6">
+                        Eleva tu súplica o acción de gracias por la intercesión de San Martín de Porres.
+                    </p>
+
+                    <form id="candle-form" class="space-y-4">
+                        <div>
+                            <label for="candle-name" class="block text-xs font-semibold text-stone-300 mb-1.5">Tu Nombre o Familia</label>
+                            <input type="text" id="candle-name" required maxlength="40" placeholder="Ej. Familia Quispe Mamani"
+                                   class="w-full px-4 py-3 rounded-xl bg-stone-900/90 border border-stone-700 text-white text-sm focus:outline-none focus:border-parish-gold">
+                        </div>
+                        <div>
+                            <label for="candle-intention" class="block text-xs font-semibold text-stone-300 mb-1.5">Intención de Oración</label>
+                            <textarea id="candle-intention" rows="3" required maxlength="140" placeholder="Ej. Por la salud de nuestros enfermos y la paz en nuestros hogares..."
+                                      class="w-full px-4 py-3 rounded-xl bg-stone-900/90 border border-stone-700 text-white text-sm focus:outline-none focus:border-parish-gold"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-parish-gold hover:bg-amber-400 text-parish-darkBurgundy font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-fire"></i><span>Encender Vela en el Santuario</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-cinzel text-xl font-bold text-parish-lightGold">Altar de Velas Encendidas</h3>
+                        <span id="candle-counter" class="text-xs bg-white/10 text-parish-gold px-3 py-1 rounded-full font-semibold">3 velas activas</span>
+                    </div>
+                    <div id="candles-wall" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="preguntas" class="py-16 sm:py-24 bg-white border-b border-stone-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/50 px-3.5 py-1.5 rounded-full">
+                    Secretaría y Orientación Pastoral
+                </span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-stone-900 mt-4">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-accordion">
+                <div class="faq-item border border-stone-200 rounded-2xl overflow-hidden bg-parish-cream/40">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-5 text-left font-bold text-stone-900 hover:text-parish-burgundy transition-colors">
+                        <span>1. ¿Cómo puedo solicitar una intención para la Santa Misa?</span>
+                        <i class="fa-solid fa-chevron-down text-parish-burgundy transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 pt-3">
+                        Puedes registrar tus intenciones de salud, acción de gracias o difuntos en el Despacho Parroquial (Juan XXIII 309) al menos 30 minutos antes de cada Eucaristía, o escribirnos a nuestro WhatsApp oficial <strong>904 312 189</strong>.
+                    </div>
+                </div>
+
+                <div class="faq-item border border-stone-200 rounded-2xl overflow-hidden bg-parish-cream/40">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-5 text-left font-bold text-stone-900 hover:text-parish-burgundy transition-colors">
+                        <span>2. ¿Cuáles son los requisitos para el Sacramento del Bautismo?</span>
+                        <i class="fa-solid fa-chevron-down text-parish-burgundy transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 pt-3">
+                        Se requiere copia del acta de nacimiento del niño(a), copia del DNI de los padres y padrinos (los padrinos deben ser católicos confirmados y, si son pareja, casados por la Iglesia), además de asistir a la charla pre-bautismal programada en secretaría.
+                    </div>
+                </div>
+
+                <div class="faq-item border border-stone-200 rounded-2xl overflow-hidden bg-parish-cream/40">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-5 text-left font-bold text-stone-900 hover:text-parish-burgundy transition-colors">
+                        <span>3. ¿Cuáles son los horarios de Catequesis de Confirmación y Catefa?</span>
+                        <i class="fa-solid fa-chevron-down text-parish-burgundy transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 pt-3">
+                        <strong>Catequesis Familiar (Catefa):</strong> Domingos a las 8:30 a. m.<br>
+                        <strong>Catequesis de Confirmación Juvenil (CCJ):</strong> Domingos a las 9:25 a. m. Puedes inscribirte directamente desde la página web oficial de CCJ en la sección de Grupos Parroquiales.
+                    </div>
+                </div>
+
+                <div class="faq-item border border-stone-200 rounded-2xl overflow-hidden bg-parish-cream/40">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-5 text-left font-bold text-stone-900 hover:text-parish-burgundy transition-colors">
+                        <span>4. ¿Cuál es el horario de atención del Despacho Parroquial y Confesiones?</span>
+                        <i class="fa-solid fa-chevron-down text-parish-burgundy transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 pt-3">
+                        El despacho atiende de Lunes a Sábado de 9:00 AM a 1:00 PM y de 4:00 PM a 7:00 PM. Las confesiones se realizan media hora antes de las Misas vespertinas y dominicales.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTENTION FORM & CONTACT SECTION -->
+    <section id="contacto" class="py-16 sm:py-24 bg-parish-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/50 px-3.5 py-1.5 rounded-full">
+                        Canales Oficiales
+                    </span>
+                    <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-stone-900">Secretaría Parroquial</h2>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        Comunícate con nosotros para consultas sobre sacramentos, constancias o integrar nuestros grupos pastorales.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-stone-200">
+                            <div class="w-11 h-11 rounded-xl bg-parish-burgundy text-parish-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Jurisdicción y Dirección</h4>
+                                <p class="text-stone-600 text-xs mt-1">Juan XXIII 309, San Martín de Porres, Lima 15102 • Vicaría 2 de la Diócesis de Carabayllo</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/90 border border-emerald-200">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">WhatsApp Oficial de la Parroquia</h4>
+                                <p class="text-emerald-800 font-bold text-base mt-0.5">904 312 189</p>
+                                <a href="https://wa.me/51904312189" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-emerald-700 underline mt-1">Iniciar conversación directa &rarr;</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-blue-50/90 border border-blue-200">
+                            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-facebook-f text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Facebook Oficial</h4>
+                                <p class="text-blue-900 font-semibold text-xs mt-0.5">Transmisiones en vivo, avisos y celebraciones</p>
+                                <a href="https://www.facebook.com/share/1KF7jHyFeZ/" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-blue-700 underline mt-1">Visitar Facebook de la Parroquia &rarr;</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-pink-50/90 border border-pink-200">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-instagram text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Instagram Oficial (@parroquiasantuario_smp)</h4>
+                                <p class="text-pink-900 font-semibold text-xs mt-0.5">Postales pastorales, historias y eventos juveniles</p>
+                                <a href="https://www.instagram.com/parroquiasantuario_smp?fqnt=aHZkYml2c3M0NXBv" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-pink-700 underline mt-1">Seguir en Instagram &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-lg">
+                    <h3 class="font-cinzel text-2xl font-bold text-stone-900 mb-2">Enviar Consulta o Intención de Misa</h3>
+                    <p class="text-stone-600 text-sm mb-6">Completa los datos y tu mensaje será enviado directamente al WhatsApp de Secretaría Parroquial.</p>
+
+                    <form id="parish-intention-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1.5">Nombre Completo</label>
+                                <input type="text" id="sender-name" required placeholder="Tu nombre y apellido" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-parish-burgundy">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-700 mb-1.5">Motivo de Contacto</label>
+                                <select id="sender-topic" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-parish-burgundy">
+                                    <option value="Intención de Santa Misa">Intención de Santa Misa</option>
+                                    <option value="Información de Sacramentos">Información de Sacramentos (Bautizo / Matrimonio)</option>
+                                    <option value="Secretaría / Constancias">Secretaría y Constancias</option>
+                                    <option value="Consulta Pastoral General">Consulta Pastoral General</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">Detalle de tu Mensaje o Intención</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Escribe aquí los nombres para la intención de misa o tu consulta..." class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-parish-burgundy"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2.5 text-sm">
+                            <i class="fa-brands fa-whatsapp text-xl"></i><span>Enviar por WhatsApp al 904 312 189</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOOGLE MAPS LOCATION SECTION -->
+    <section id="ubicacion" class="py-16 sm:py-20 bg-white border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/50 px-3 py-1 rounded-full">
+                        Cómo Llegar • Vicaría 2 de la Diócesis de Carabayllo
+                    </span>
+                    <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-stone-900 mt-2">Ubicación de Nuestro Santuario</h2>
+                    <p class="text-stone-600 text-sm mt-1">
+                        <i class="fa-solid fa-location-dot text-parish-burgundy mr-1"></i>
+                        <strong>Juan XXIII 309, San Martín de Porres, Lima 15102</strong>
+                    </p>
+                </div>
+
+                <a href="https://maps.app.goo.gl/whtVQpdEN5RdQvaU9" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 bg-parish-burgundy hover:bg-parish-darkBurgundy text-white font-bold px-6 py-3.5 rounded-2xl shadow-md transition-all hover:scale-[1.02] text-sm">
+                    <i class="fa-solid fa-map-location-dot text-parish-gold"></i>
+                    <span>Abrir en Google Maps</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+
+            <div class="bg-stone-100 p-2.5 rounded-3xl shadow-lg border border-stone-200 overflow-hidden">
+                <div class="relative w-full h-[360px] sm:h-[430px] rounded-2xl overflow-hidden">
+                    <iframe title="Ubicación Parroquia Santuario San Martín de Porres - Juan XXIII 309"
+                            src="https://maps.google.com/maps?q=Juan%20XXIII%20309,%20San%20Mart%C3%ADn%20de%20Porres,%20Lima%2015102&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-parish-darkBurgundy text-stone-300 border-t-4 border-parish-gold mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-b border-white/10 pb-8">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-parish-gold text-parish-darkBurgundy flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-cross"></i>
+                        </div>
+                        <span class="font-cinzel font-bold text-base sm:text-lg text-white">Parroquia Santuario San Martín de Porres</span>
+                    </div>
+                    <p class="text-xs text-stone-400 mt-3 leading-relaxed">
+                        Perteneciente a la Vicaría 2 de la Diócesis de Carabayllo. Inaugurada el 15 de Julio de 1962. Juan XXIII 309, Lima 15102.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-4 justify-start md:justify-center text-xs font-semibold">
+                    <a href="#inicio" class="hover:text-parish-gold transition-colors">Inicio</a>
+                    <a href="#historia" class="hover:text-parish-gold transition-colors">Historia</a>
+                    <a href="#grupos" class="hover:text-parish-gold transition-colors">Grupos</a>
+                    <a href="#calendario" class="hover:text-parish-gold transition-colors">Calendario</a>
+                    <a href="#musica" class="hover:text-parish-gold transition-colors">Música</a>
+                    <a href="#galeria" class="hover:text-parish-gold transition-colors">Galería</a>
+                    <a href="#preguntas" class="hover:text-parish-gold transition-colors">FAQ</a>
+                    <a href="#ubicacion" class="hover:text-parish-gold transition-colors">Mapa</a>
+                </div>
+
+                <div class="flex flex-wrap justify-start md:justify-end gap-2.5">
+                    <a href="https://www.facebook.com/share/1KF7jHyFeZ/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow transition-all">
+                        <i class="fa-brands fa-facebook-f text-base"></i><span>Facebook</span>
+                    </a>
+                    <a href="https://www.instagram.com/parroquiasantuario_smp?fqnt=aHZkYml2c3M0NXBv" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-600 to-purple-600 hover:opacity-90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow transition-all">
+                        <i class="fa-brands fa-instagram text-base"></i><span>Instagram</span>
+                    </a>
+                    <a href="https://wa.me/51904312189" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i><span>WhatsApp: 904 312 189</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-stone-400">
+                <p>&copy; <span id="current-year"></span> Parroquia Santuario San Martín de Porres — Vicaría 2 de la Diócesis de Carabayllo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING SOCIAL & WHATSAPP BUTTONS -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3 items-center">
+        <a href="https://www.instagram.com/parroquiasantuario_smp?fqnt=aHZkYml2c3M0NXBv" target="_blank" rel="noopener noreferrer"
+           class="bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 border-2 border-white"
+           aria-label="Instagram Oficial" title="Instagram Oficial: @parroquiasantuario_smp">
+            <i class="fa-brands fa-instagram text-xl"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1KF7jHyFeZ/" target="_blank" rel="noopener noreferrer"
+           class="bg-blue-600 hover:bg-blue-700 text-white w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 border-2 border-white"
+           aria-label="Facebook Oficial" title="Facebook Oficial">
+            <i class="fa-brands fa-facebook-f text-xl"></i>
+        </a>
+        <a href="https://wa.me/51904312189?text=Paz%20y%20Bien,%20me%20comunico%20con%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres."
+           target="_blank" rel="noopener noreferrer"
+           class="bg-emerald-600 hover:bg-emerald-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 border-2 border-white"
+           aria-label="WhatsApp Parroquial" title="WhatsApp Parroquial: 904 312 189">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </div>
+
+    <!-- GROUP INFORMATION MODAL -->
+    <div id="group-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-200">
+            <div class="bg-parish-burgundy text-white p-6 flex justify-between items-start">
+                <div>
+                    <span id="modal-group-badge" class="text-[11px] uppercase tracking-wider font-bold text-parish-gold">Área Pastoral</span>
+                    <h3 id="modal-group-title" class="font-cinzel text-2xl font-bold mt-1">Nombre del Grupo</h3>
+                </div>
+                <button onclick="closeGroupModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg bg-white/10" aria-label="Cerrar ventana">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="modal-group-desc" class="text-stone-600 text-sm leading-relaxed"></p>
+                <div class="bg-parish-cream rounded-2xl p-4 space-y-2.5 border border-stone-200/80 text-sm">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-regular fa-clock text-parish-burgundy mt-0.5"></i>
+                        <div><span class="font-bold text-stone-800 block text-xs">Horario de Reunión:</span><span id="modal-group-schedule" class="text-stone-600 text-xs"></span></div>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-user-check text-parish-burgundy mt-0.5"></i>
+                        <div><span class="font-bold text-stone-800 block text-xs">Formas de Inscripción / Requisitos:</span><span id="modal-group-req" class="text-stone-600 text-xs"></span></div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a id="modal-web-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 bg-parish-burgundy hover:bg-parish-darkBurgundy text-white font-bold py-3 px-4 rounded-xl text-center text-sm flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-solid fa-globe text-parish-gold"></i><span>Ir a Página Web del Grupo</span>
+                    </a>
+                    <button onclick="closeGroupModal()" class="px-5 py-3 rounded-xl border border-stone-300 text-stone-700 font-semibold text-sm hover:bg-stone-100">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="closeLightbox()">
+        <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-11 right-0 text-white hover:text-parish-gold text-sm font-bold flex items-center gap-1.5">
+                <span>Cerrar</span> <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Vista ampliada" class="w-full max-h-[78vh] object-contain rounded-2xl border border-white/20 shadow-2xl">
+            <p id="lightbox-caption" class="text-center text-white font-cinzel text-base sm:text-lg mt-4"></p>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST MESSAGE BOX -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-parish-gold/60 text-xs sm:text-sm font-medium flex items-center gap-2.5 max-w-md text-center">
+        <i class="fa-solid fa-circle-info text-parish-gold text-base shrink-0"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // -----------------------------------------------------------
+        // 1. IMAGE-ONLY PARISH NEWS CAROUSEL
+        // -----------------------------------------------------------
+        let currentNewsSlide = 0;
+        const totalNewsSlides = 3;
+
+        function updateNewsCarousel() {
+            const track = document.getElementById('news-carousel-track');
+            const dots = document.querySelectorAll('.news-dot');
+            if (!track) return;
+            track.style.transform = `translateX(-${currentNewsSlide * 100}%)`;
+            dots.forEach((dot, idx) => {
+                if (idx === currentNewsSlide) {
+                    dot.classList.remove('w-2', 'bg-white/30');
+                    dot.classList.add('w-5', 'bg-parish-gold');
+                } else {
+                    dot.classList.remove('w-5', 'bg-parish-gold');
+                    dot.classList.add('w-2', 'bg-white/30');
+                }
+            });
+        }
+
+        function nextNewsSlide() {
+            currentNewsSlide = (currentNewsSlide + 1) % totalNewsSlides;
+            updateNewsCarousel();
+        }
+
+        function prevNewsSlide() {
+            currentNewsSlide = (currentNewsSlide - 1 + totalNewsSlides) % totalNewsSlides;
+            updateNewsCarousel();
+        }
+
+        function goToNewsSlide(index) {
+            currentNewsSlide = index;
+            updateNewsCarousel();
+        }
+
+        let newsAutoplay = setInterval(nextNewsSlide, 6500);
+        const newsViewport = document.getElementById('news-carousel-viewport');
+        let touchStartX = 0;
+        if (newsViewport) {
+            newsViewport.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+                clearInterval(newsAutoplay);
+            }, { passive: true });
+            newsViewport.addEventListener('touchend', e => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (diff > 40) nextNewsSlide();
+                else if (diff < -40) prevNewsSlide();
+                newsAutoplay = setInterval(nextNewsSlide, 6500);
+            }, { passive: true });
+        }
+
+        // -----------------------------------------------------------
+        // 2. LITURGICAL CALENDAR WITH DAY-BY-DAY ACCURATE COLOR LOGIC
+        // -----------------------------------------------------------
+        const realToday = new Date();
+        let activeCalYear = realToday.getFullYear();
+        let activeCalMonth = realToday.getMonth();
+
+        const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        const monthCatholicThemes = [
+            "Mes del Dulce Nombre de Jesús e Infancia Misionera",
+            "Mes de la Presentación del Señor y Oración por los Enfermos",
+            "Mes de San José y Camino Cuaresmal",
+            "Mes de la Resurrección del Señor y Pascua Florida",
+            "Mes de la Santísima Virgen María, Madre de la Iglesia",
+            "Mes del Sagrado Corazón de Jesús y Corpus Christi",
+            "Mes de Aniversario Parroquial (15 de Julio) y Fiestas Patrias",
+            "Mes de Santa Rosa de Lima y Asunción de la Virgen María",
+            "Mes de la Sagrada Biblia y Palabra de Dios",
+            "Mes Morado: Señor de los Milagros y Misiones",
+            "Mes de San Martín de Porres y Todos los Santos",
+            "Mes de Adviento y Nacimiento de Nuestro Salvador"
+        ];
+
+        const seasonExplanations = {
+            purple: {
+                title: "Tiempo Fuerte de Conversión y Esperanza",
+                duration: "Adviento (4 semanas) • Cuaresma (40 días)",
+                meaning: "El color morado simboliza penitencia, preparación espiritual, sobriedad y espera vigilante de la venida del Señor o de su Pascua.",
+                practice: "Oración más profunda, reconciliación (confesión), ayuno y obras de caridad con los más necesitados.",
+                headerBg: "bg-purple-800",
+                cardBorder: "border-purple-700",
+                bannerBg: "bg-purple-50 border-purple-200",
+                iconBg: "bg-purple-700",
+                titleText: "text-purple-950",
+                badgeBg: "bg-purple-200 text-purple-950"
+            },
+            gold: {
+                title: "Tiempo de Gloria, Pascua, Navidad y Solemnidades",
+                duration: "Pascua (50 días) • Navidad • Fiestas Patronales",
+                meaning: "El blanco y el dorado expresan la alegría de la Resurrección, la pureza, el triunfo de Cristo y la santidad de nuestros patronos.",
+                practice: "Celebración festiva de la Eucaristía, canto solemne del Gloria y testimonio gozoso de nuestra fe.",
+                headerBg: "bg-amber-600",
+                cardBorder: "border-amber-500",
+                bannerBg: "bg-amber-50 border-amber-200",
+                iconBg: "bg-amber-600",
+                titleText: "text-amber-950",
+                badgeBg: "bg-amber-200 text-amber-950"
+            },
+            red: {
+                title: "Tiempo del Espíritu Santo, Pasión y Mártires",
+                duration: "Domingo de Ramos • Viernes Santo • Pentecostés",
+                meaning: "El color rojo representa el fuego del Espíritu Santo y la sangre derramada por Cristo y los mártires por amor al Evangelio.",
+                practice: "Adoración de la Santa Cruz, invocación al Espíritu Santo y valentía misionera.",
+                headerBg: "bg-red-800",
+                cardBorder: "border-red-700",
+                bannerBg: "bg-red-50 border-red-200",
+                iconBg: "bg-red-700",
+                titleText: "text-red-950",
+                badgeBg: "bg-red-200 text-red-950"
+            },
+            green: {
+                title: "Tiempo Ordinario",
+                duration: "33 o 34 semanas durante el año",
+                meaning: "El color verde simboliza esperanza, crecimiento espiritual y el caminar cotidiano de la Iglesia escuchando las enseñanzas de Jesús.",
+                practice: "Lectura constante del Evangelio, vida sacramental dominical y servicio en los grupos parroquiales.",
+                headerBg: "bg-emerald-700",
+                cardBorder: "border-emerald-600",
+                bannerBg: "bg-emerald-50 border-emerald-200",
+                iconBg: "bg-emerald-700",
+                titleText: "text-emerald-950",
+                badgeBg: "bg-emerald-200 text-emerald-950"
+            }
+        };
+
+        // Exact Easter Calculation (Meeus/Jones/Butcher Gregorian algorithm)
+        function getEasterDate(year) {
+            const a = year % 19;
+            const b = Math.floor(year / 100);
+            const c = year % 100;
+            const d = Math.floor(b / 4);
+            const e = b % 4;
+            const f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3);
+            const h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4);
+            const k = c % 4;
+            const l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
+            const day = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(year, month, day);
+        }
+
+        function addDays(date, days) {
+            const res = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+            res.setDate(res.getDate() + days);
+            return res;
+        }
+
+        function sameDate(d1, d2) {
+            return d1.getFullYear() === d2.getFullYear() &&
+                   d1.getMonth() === d2.getMonth() &&
+                   d1.getDate() === d2.getDate();
+        }
+
+        function getFirstSundayOfAdvent(year) {
+            const nov30 = new Date(year, 10, 30);
+            const dayOfWeek = nov30.getDay();
+            const diff = dayOfWeek <= 3 ? -dayOfWeek : (7 - dayOfWeek);
+            return addDays(nov30, diff);
+        }
+
+        // Fixed Major Solemnities & Saints
+        const fixedFeasts = [
+            { m: 0, d: 1, title: "Santa María, Madre de Dios", color: "gold" },
+            { m: 0, d: 6, title: "Epifanía del Señor", color: "gold" },
+            { m: 0, d: 31, title: "San Juan Bosco", color: "gold" },
+            { m: 1, d: 2, title: "Presentación del Señor (Candelaria)", color: "gold" },
+            { m: 1, d: 11, title: "Nuestra Señora de Lourdes", color: "gold" },
+            { m: 2, d: 19, title: "Solemnidad de San José", color: "gold" },
+            { m: 2, d: 25, title: "Anunciación del Señor", color: "gold" },
+            { m: 4, d: 13, title: "Virgen de Fátima", color: "gold" },
+            { m: 4, d: 31, title: "Visitación de la Virgen María", color: "gold" },
+            { m: 5, d: 13, title: "San Antonio de Padua", color: "gold" },
+            { m: 5, d: 24, title: "Natividad de San Juan Bautista", color: "gold" },
+            { m: 5, d: 29, title: "San Pedro y San Pablo", color: "red" },
+            { m: 6, d: 15, title: "Aniversario de la Parroquia (1962)", color: "gold" },
+            { m: 6, d: 16, title: "Virgen del Carmen", color: "gold" },
+            { m: 6, d: 25, title: "Santiago Apóstol", color: "red" },
+            { m: 6, d: 28, title: "Misa por el Perú • Fiestas Patrias", color: "gold" },
+            { m: 7, d: 8, title: "Santo Domingo de Guzmán", color: "gold" },
+            { m: 7, d: 15, title: "Asunción de la Virgen María", color: "gold" },
+            { m: 7, d: 30, title: "Solemnidad de Santa Rosa de Lima", color: "gold" },
+            { m: 8, d: 8, title: "Natividad de la Virgen María", color: "gold" },
+            { m: 8, d: 14, title: "Exaltación de la Santa Cruz", color: "red" },
+            { m: 8, d: 29, title: "Santos Arcángeles Miguel, Gabriel y Rafael", color: "gold" },
+            { m: 9, d: 4, title: "San Francisco de Asís", color: "gold" },
+            { m: 9, d: 18, title: "Señor de los Milagros (Procesión)", color: "purple" },
+            { m: 9, d: 22, title: "San Juan Pablo II", color: "gold" },
+            { m: 9, d: 28, title: "Señor de los Milagros", color: "purple" },
+            { m: 10, d: 1, title: "Solemnidad de Todos los Santos", color: "gold" },
+            { m: 10, d: 2, title: "Conmemoración de los Fieles Difuntos", color: "purple" },
+            { m: 10, d: 3, title: "Solemnidad de San Martín de Porres", color: "gold" },
+            { m: 10, d: 22, title: "Santa Cecilia (Patrona de los Coros)", color: "red" },
+            { m: 11, d: 8, title: "Inmaculada Concepción de María", color: "gold" },
+            { m: 11, d: 12, title: "Nuestra Señora de Guadalupe", color: "gold" },
+            { m: 11, d: 24, title: "Misa de Nochebuena", color: "gold" },
+            { m: 11, d: 25, title: "Natividad del Señor (Navidad)", color: "gold" }
+        ];
+
+        function getDayLiturgicalInfo(dateObj) {
+            const year = dateObj.getFullYear();
+            const m = dateObj.getMonth();
+            const d = dateObj.getDate();
+
+            const easter = getEasterDate(year);
+            const ashWednesday = addDays(easter, -46);
+            const palmSunday = addDays(easter, -7);
+            const holyThursday = addDays(easter, -3);
+            const goodFriday = addDays(easter, -2);
+            const pentecost = addDays(easter, 49);
+            const corpusChristi = addDays(easter, 60);
+            const sacredHeart = addDays(easter, 68);
+            const adventStart = getFirstSundayOfAdvent(year);
+            const christTheKing = addDays(adventStart, -7);
+            const christmas = new Date(year, 11, 25);
+
+            // Movable Solemnities & Holy Week
+            if (sameDate(dateObj, ashWednesday)) return { color: "purple", label: "Miércoles de Ceniza", isFeast: true };
+            if (sameDate(dateObj, palmSunday)) return { color: "red", label: "Domingo de Ramos", isFeast: true };
+            if (sameDate(dateObj, holyThursday)) return { color: "gold", label: "Jueves Santo", isFeast: true };
+            if (sameDate(dateObj, goodFriday)) return { color: "red", label: "Viernes Santo", isFeast: true };
+            if (sameDate(dateObj, easter)) return { color: "gold", label: "Domingo de Resurrección", isFeast: true };
+            if (sameDate(dateObj, pentecost)) return { color: "red", label: "Domingo de Pentecostés", isFeast: true };
+            if (sameDate(dateObj, corpusChristi)) return { color: "gold", label: "Solemnidad del Corpus Christi", isFeast: true };
+            if (sameDate(dateObj, sacredHeart)) return { color: "gold", label: "Sagrado Corazón de Jesús", isFeast: true };
+            if (sameDate(dateObj, christTheKing)) return { color: "gold", label: "Solemnidad de Cristo Rey", isFeast: true };
+
+            // Check fixed feasts
+            const fixed = fixedFeasts.find(f => f.m === m && f.d === d);
+            if (fixed) return { color: fixed.color, label: fixed.title, isFeast: true };
+
+            // Seasons
+            if ((m === 0 && d <= 12) || (m === 11 && d >= 25)) {
+                return { color: "gold", label: "Tiempo de Navidad", isFeast: false };
+            }
+            if (dateObj >= ashWednesday && dateObj < easter) {
+                return { color: "purple", label: "Tiempo de Cuaresma", isFeast: false };
+            }
+            if (dateObj >= easter && dateObj <= pentecost) {
+                return { color: "gold", label: "Tiempo Pascual", isFeast: false };
+            }
+            if (dateObj >= adventStart && dateObj < christmas) {
+                return { color: "purple", label: "Tiempo de Adviento", isFeast: false };
+            }
+
+            return { color: "green", label: "Tiempo Ordinario", isFeast: false };
+        }
+
+        function renderCalendar() {
+            const now = new Date();
+            const isCurrentMonthYear = (now.getFullYear() === activeCalYear && now.getMonth() === activeCalMonth);
+            const focusDate = isCurrentMonthYear ? now : new Date(activeCalYear, activeCalMonth, 15);
+            const focusInfo = getDayLiturgicalInfo(focusDate);
+            const theme = seasonExplanations[focusInfo.color];
+
+            // Update Header & Banner
+            document.getElementById('calendar-month-title').textContent = `${monthNames[activeCalMonth]} ${activeCalYear}`;
+            document.getElementById('month-catholic-theme').textContent = monthCatholicThemes[activeCalMonth];
+            document.getElementById('event-panel-month').textContent = monthNames[activeCalMonth];
+            document.getElementById('liturgical-season-badge').textContent = focusInfo.label;
+            document.getElementById('today-live-badge').textContent = `Hoy: ${now.getDate()} de ${monthNames[now.getMonth()]}`;
+
+            const card = document.getElementById('liturgical-card');
+            const header = document.getElementById('liturgical-header');
+            const banner = document.getElementById('liturgical-season-explanation');
+            const expIcon = document.getElementById('season-exp-icon');
+            const expTitle = document.getElementById('season-exp-title');
+            const expDuration = document.getElementById('season-exp-duration');
+
+            card.className = `rounded-3xl border-2 ${theme.cardBorder} bg-white shadow-xl overflow-hidden transition-colors duration-500`;
+            header.className = `${theme.headerBg} text-white p-5 sm:p-8 flex flex-col md:flex-row justify-between items-center gap-4 transition-colors duration-500`;
+            banner.className = `${theme.bannerBg} border-b px-5 sm:px-8 py-5 transition-colors duration-500`;
+            expIcon.className = `w-11 h-11 rounded-2xl ${theme.iconBg} text-white flex items-center justify-center text-lg shrink-0 mt-0.5 shadow-sm`;
+            expTitle.className = `font-cinzel font-bold text-base sm:text-lg ${theme.titleText}`;
+            expTitle.textContent = theme.title;
+            expDuration.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full ${theme.badgeBg}`;
+            expDuration.textContent = theme.duration;
+            document.getElementById('season-exp-meaning').textContent = theme.meaning;
+            document.getElementById('season-exp-practice').textContent = theme.practice;
+
+            // Render Day Cells
+            const grid = document.getElementById('calendar-days-grid');
+            grid.innerHTML = '';
+
+            const firstWeekday = new Date(activeCalYear, activeCalMonth, 1).getDay();
+            const daysInMonth = new Date(activeCalYear, activeCalMonth + 1, 0).getDate();
+            const monthFeastsList = [];
+
+            for (let empty = 0; empty < firstWeekday; empty++) {
+                const blank = document.createElement('div');
+                blank.className = 'min-h-[44px]';
+                grid.appendChild(blank);
+            }
+
+            const dayStyles = {
+                green: "bg-emerald-50 text-emerald-950 border border-emerald-200",
+                purple: "bg-purple-100 text-purple-950 border border-purple-300",
+                gold: "bg-amber-100 text-amber-950 border border-amber-300",
+                red: "bg-red-100 text-red-950 border border-red-300"
+            };
+
+            const dotColors = {
+                green: "bg-emerald-600",
+                purple: "bg-purple-700",
+                gold: "bg-amber-500",
+                red: "bg-red-600"
+            };
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const cellDate = new Date(activeCalYear, activeCalMonth, day);
+                const info = getDayLiturgicalInfo(cellDate);
+                const isToday = sameDate(cellDate, now);
+
+                if (info.isFeast) {
+                    monthFeastsList.push({ day, title: info.label, color: info.color });
+                }
+
+                const cell = document.createElement('div');
+                cell.className = `calendar-day-cell relative ${dayStyles[info.color]} ${isToday ? 'ring-2 ring-parish-burgundy font-extrabold shadow-md scale-[1.03]' : ''}`;
+                cell.title = `${day} de ${monthNames[activeCalMonth]}: ${info.label}`;
+
+                cell.innerHTML = `
+                    <span class="leading-none mt-0.5">${day}</span>
+                    ${isToday
+                        ? `<span class="mt-1 px-1.5 py-[1px] rounded bg-parish-burgundy text-white text-[8px] font-bold tracking-tight">HOY</span>`
+                        : `<span class="w-1.5 h-1.5 rounded-full mt-1.5 ${dotColors[info.color]} ${info.isFeast ? 'scale-125' : 'opacity-70'}"></span>`
+                    }
+                `;
+
+                cell.addEventListener('click', () => {
+                    showToast(`${day} de ${monthNames[activeCalMonth]}: ${info.label}`);
+                });
+
+                grid.appendChild(cell);
+            }
+
+            // Render Feast List Panel
+            const eventsContainer = document.getElementById('month-events-list');
+            eventsContainer.innerHTML = '';
+
+            if (monthFeastsList.length === 0) {
+                eventsContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-white border border-stone-200 text-xs text-stone-600">
+                        Domingos del Tiempo Ordinario y celebraciones eucarísticas diarias a las 7:00 AM y 7:00 PM.
+                    </div>
+                `;
+            } else {
+                monthFeastsList.forEach(ev => {
+                    const badgeStyle = ev.color === 'purple' ? 'bg-purple-700 text-white'
+                                     : ev.color === 'red' ? 'bg-red-700 text-white'
+                                     : 'bg-amber-600 text-white';
+                    const item = document.createElement('div');
+                    item.className = 'flex items-center gap-3 p-3 rounded-2xl bg-white border border-stone-200/80 shadow-xs';
+                    item.innerHTML = `
+                        <span class="w-9 h-9 rounded-xl ${badgeStyle} font-bold text-xs flex items-center justify-center shrink-0">${ev.day}</span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-stone-900 truncate">${ev.title}</p>
+                            <p class="text-[11px] text-stone-500">${ev.day} de ${monthNames[activeCalMonth]}</p>
+                        </div>
+                    `;
+                    eventsContainer.appendChild(item);
+                });
+            }
+        }
+
+        function prevMonth() {
+            activeCalMonth--;
+            if (activeCalMonth < 0) {
+                activeCalMonth = 11;
+                activeCalYear--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            activeCalMonth++;
+            if (activeCalMonth > 11) {
+                activeCalMonth = 0;
+                activeCalYear++;
+            }
+            renderCalendar();
+        }
+
+        function goToMonth(mIndex) {
+            activeCalMonth = mIndex;
+            renderCalendar();
+        }
+
+        function goToToday() {
+            const now = new Date();
+            activeCalYear = now.getFullYear();
+            activeCalMonth = now.getMonth();
+            renderCalendar();
+            showToast(`Calendario actualizado a hoy: ${now.getDate()} de ${monthNames[now.getMonth()]}`);
+        }
+
+        // -----------------------------------------------------------
+        // 3. MUSIC PLAYER (5 SONGS WITH GITHUB COVERS)
+        // -----------------------------------------------------------
+        const parishTracks = [
+            {
+                tag: "1º Catequesis de Confirmación",
+                title: "Hasta la Locura",
+                artist: "Banda Huellas",
+                cover: "assets/musica/cancion1.jpg",
+                fallback: "https://placehold.co/400x400/5B1424/D4AF37?text=Hasta+la+Locura",
+                durationSec: 225,
+                durationStr: "3:45",
+                lyrics: "Me puede faltar todo en la vida,\nme puede faltar hasta la vida,\npero nunca quiero que me falte,\nel deseo de amarte hasta el final..."
+            },
+            {
+                tag: "2º Canto Parroquial",
+                title: "Próximamente — Canto 2",
+                artist: "Parroquia Santuario San Martín de Porres",
+                cover: "assets/musica/cancion2.jpg",
+                fallback: "https://placehold.co/400x400/1e293b/D4AF37?text=Canto+2",
+                durationSec: 210,
+                durationStr: "3:30",
+                lyrics: "Espacio reservado para el segundo canto parroquial."
+            },
+            {
+                tag: "3º Pastoral Juvenil (PJ)",
+                title: "Baila y Déjate de Historias",
+                artist: "Hakuna Group Music",
+                cover: "assets/musica/cancion3.jpg",
+                fallback: "https://placehold.co/400x400/ea580c/ffffff?text=Baila+y+Dejate+de+Historias",
+                durationSec: 242,
+                durationStr: "4:02",
+                lyrics: "Baila y déjate de historias,\nque la vida es para darla,\nque el Señor está contigo y te llama a caminar en alegría..."
+            },
+            {
+                tag: "4º Canto Parroquial",
+                title: "Próximamente — Canto 4",
+                artist: "Parroquia Santuario San Martín de Porres",
+                cover: "assets/musica/cancion4.jpg",
+                fallback: "https://placehold.co/400x400/065f46/D4AF37?text=Canto+4",
+                durationSec: 198,
+                durationStr: "3:18",
+                lyrics: "Espacio reservado para el cuarto canto parroquial."
+            },
+            {
+                tag: "5º Canto Parroquial",
+                title: "Próximamente — Canto 5",
+                artist: "Parroquia Santuario San Martín de Porres",
+                cover: "assets/musica/cancion5.jpg",
+                fallback: "https://placehold.co/400x400/4c1d95/D4AF37?text=Canto+5",
+                durationSec: 230,
+                durationStr: "3:50",
+                lyrics: "Espacio reservado para el quinto canto parroquial."
+            }
+        ];
+
+        let currentTrackIdx = 0;
+        let isPlaying = false;
+        let trackElapsed = 0;
+        let trackTimer = null;
+
+        function renderPlaylist() {
+            const container = document.getElementById('playlist-container');
+            container.innerHTML = '';
+            parishTracks.forEach((tr, idx) => {
+                const active = idx === currentTrackIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectTrack(idx, true);
+                btn.className = `w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border text-left transition-all ${
+                    active
+                        ? 'bg-parish-burgundy/90 border-parish-gold text-white shadow-lg'
+                        : 'bg-stone-800/70 border-stone-700/80 text-stone-200 hover:bg-stone-800'
+                }`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <img src="${tr.cover}" onerror="this.onerror=null; this.src='${tr.fallback}';" alt="${tr.title}" class="w-12 h-12 rounded-xl object-cover border border-white/20 shrink-0">
+                        <div class="min-w-0">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-parish-gold truncate">${tr.tag}</span>
+                            <span class="block font-bold text-sm truncate">${tr.title}</span>
+                            <span class="block text-xs text-stone-400 truncate">${tr.artist}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-mono text-stone-400 shrink-0">${tr.durationStr}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function loadTrackUI() {
+            const tr = parishTracks[currentTrackIdx];
+            const coverEl = document.getElementById('current-track-cover');
+            coverEl.onerror = function() { this.onerror = null; this.src = tr.fallback; };
+            coverEl.src = tr.cover;
+            document.getElementById('current-track-tag').textContent = tr.tag;
+            document.getElementById('current-track-title').textContent = tr.title;
+            document.getElementById('current-track-subtitle').textContent = tr.artist;
+            document.getElementById('current-track-lyrics').textContent = tr.lyrics;
+            document.getElementById('music-duration').textContent = tr.durationStr;
+            updateProgressUI();
+            renderPlaylist();
+        }
+
+        function formatSec(s) {
+            const m = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${m}:${rem < 10 ? '0' : ''}${rem}`;
+        }
+
+        function updateProgressUI() {
+            const tr = parishTracks[currentTrackIdx];
+            const pct = Math.min(100, (trackElapsed / tr.durationSec) * 100);
+            document.getElementById('music-progress-bar').style.width = `${pct}%`;
+            document.getElementById('music-current-time').textContent = formatSec(trackElapsed);
+        }
+
+        function selectTrack(idx, autoplay = false) {
+            currentTrackIdx = idx;
+            trackElapsed = 0;
+            loadTrackUI();
+            if (autoplay) {
+                isPlaying = true;
+                startTrackTimer();
+            }
+            updatePlayBtnUI();
+        }
+
+        function updatePlayBtnUI() {
+            const btn = document.getElementById('play-pause-btn');
+            const ring = document.getElementById('music-disc-ring');
+            if (isPlaying) {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                ring.classList.add('music-playing-ring');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+                ring.classList.remove('music-playing-ring');
+            }
+        }
+
+        function startTrackTimer() {
+            clearInterval(trackTimer);
+            trackTimer = setInterval(() => {
+                if (!isPlaying) return;
+                const tr = parishTracks[currentTrackIdx];
+                trackElapsed++;
+                if (trackElapsed >= tr.durationSec) {
+                    nextTrack();
+                } else {
+                    updateProgressUI();
+                }
+            }, 1000);
+        }
+
+        function togglePlayTrack() {
+            isPlaying = !isPlaying;
+            updatePlayBtnUI();
+            if (isPlaying) startTrackTimer();
+            else clearInterval(trackTimer);
+        }
+
+        function nextTrack() {
+            selectTrack((currentTrackIdx + 1) % parishTracks.length, isPlaying);
+        }
+
+        function prevTrack() {
+            selectTrack((currentTrackIdx - 1 + parishTracks.length) % parishTracks.length, isPlaying);
+        }
+
+        function seekTrack(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            trackElapsed = Math.floor(ratio * parishTracks[currentTrackIdx].durationSec);
+            updateProgressUI();
+        }
+
+        // -----------------------------------------------------------
+        // 4. GROUPS FILTERING & MODAL DATA
+        // -----------------------------------------------------------
+        const groupsData = {
+            liturgia: {
+                area: "I. Pastoral Litúrgica",
+                title: "Liturgia",
+                desc: "Equipo de proclamadores de la Palabra, ministros de acogida y servidores encargados de cuidar el decoro de las celebraciones eucarísticas.",
+                schedule: "Sábados de 5:00 p. m. a 6:30 p. m. y turnos dominicales.",
+                req: "Participación activa en la Santa Misa y disposición de servicio al altar.",
+                url: "#"
+            },
+            monaguillos: {
+                area: "I. Pastoral Litúrgica",
+                title: "Monaguillos",
+                desc: "Niños y jóvenes que asisten al sacerdote en el altar, fomentando el amor a la Eucaristía y el compañerismo cristiano.",
+                schedule: "Domingos, 5:00 p. m. (Edad sugerida: 7 a 20 años).",
+                req: "Inscripción directa en la página web oficial de Monaguillos o en Secretaría Parroquial.",
+                url: "https://santuario-san-martin-de-porres.github.io/Monaguillos-de-la-Parroquia-Santuario-San-Martin-de-Porres-/#inscripcion"
+            },
+            coros: {
+                area: "I. Pastoral Litúrgica",
+                title: "Coros Parroquiales",
+                desc: "Ministerios de canto e instrumentos musicales que animan las Misas dominicales y fiestas patronales del Santuario.",
+                schedule: "Ensayos semanales según turno de Misa dominical (7:00 AM, 11:00 AM o 7:00 PM).",
+                req: "Amor por la música sacra y compromiso de asistencia a ensayos.",
+                url: "#"
+            },
+            ministros_comunion: {
+                area: "I. Pastoral Litúrgica",
+                title: "Ministros Extraordinarios de la Sagrada Comunión",
+                desc: "Equipo de fieles laicos comprometidos con el servicio eucarístico en la distribución de la Sagrada Comunión y la visita pastoral a los enfermos.",
+                schedule: "Formación: Domingos 5:00 p. m. | Reunión Mensual: Último miércoles de cada mes 5:00 p. m.",
+                req: "Mayor de 18 años • Solteros: Sacramento de la Confirmación • Casados: Matrimonio sacramental.",
+                url: "#"
+            },
+            catequesis_familiar: {
+                area: "II. Pastoral Profética / Catequética",
+                title: "Catequesis Familiar (Catefa)",
+                desc: "Proceso formativo donde padres e hijos caminan juntos en la fe preparándose para la Primera Comunión.",
+                schedule: "Domingos · 8:30 a. m.",
+                req: "Partida de Bautismo del niño(a) y compromiso de asistencia familiar.",
+                url: "#"
+            },
+            confirmacion: {
+                area: "II. Pastoral Profética / Catequética",
+                title: "Catequesis de Confirmación Juvenil (CCJ)",
+                desc: "Formación cristiana juvenil para recibir el Sacramento de la Confirmación con madurez en la fe.",
+                schedule: "Domingos · 9:25 a. m.",
+                req: "Coordinación CCJ directamente en su sitio web oficial.",
+                url: "https://ccj-pssmp.github.io/catequesis-de-confirmacion-juvenil/"
+            },
+            pastoral_juvenil: {
+                area: "III. Pastoral Juvenil",
+                title: "Pastoral Juvenil (PJ)",
+                desc: "Espacio juvenil de encuentro con Cristo, formación humana y espiritual, dinámicas y proyección social.",
+                schedule: "Sábados por la tarde en los salones parroquiales.",
+                req: "Jóvenes a partir de 15 años con deseos de compartir su fe.",
+                url: "#"
+            },
+            legion: {
+                area: "IV. Movimientos Apostólicos",
+                title: "Legión de María",
+                desc: "Movimiento apostólico mariano dedicado al Santo Rosario, visita a hogares y acompañamiento espiritual a enfermos.",
+                schedule: "Reuniones semanales de Praesidium en el templo.",
+                req: "Devoción mariana y disponibilidad para el apostolado semanal.",
+                url: "#"
+            },
+            rcc: {
+                area: "IV. Movimientos Apostólicos",
+                title: "Renovación Carismática Católica (RCC)",
+                desc: "Grupo de oración, alabanza y evangelización que vive los carismas del Espíritu Santo en comunión eclesial.",
+                schedule: "Asambleas semanales de oración y alabanza en el Santuario.",
+                req: "Abierto a toda la comunidad parroquial; consulta su página web oficial.",
+                url: "https://santuario-san-martin-de-porres.github.io/G.O-SMP/"
+            },
+            juan23: {
+                area: "IV. Movimientos Apostólicos",
+                title: "Retiros Juan XXIII",
+                desc: "Movimiento de espiritualidad que impulsa la conversión personal, el servicio fraterno y la perseverancia cristiana.",
+                schedule: "Reuniones semanales de perseverancia y retiros programados.",
+                req: "Participar en un retiro espiritual del movimiento.",
+                url: "#"
+            },
+            cofradia: {
+                area: "V. Piedad Popular",
+                title: "Cofradías y Hermandades",
+                desc: "Custodios de la tradición y piedad popular en honor a San Martín de Porres y el Señor de los Milagros.",
+                schedule: "Reuniones mensuales y cultos solemnes en octubre y noviembre.",
+                req: "Devoción al Santo Patrono y compromiso de servicio comunitario.",
+                url: "#"
+            }
+        };
+
+        function openGroupModal(key) {
+            const g = groupsData[key];
+            if (!g) return;
+            document.getElementById('modal-group-badge').textContent = g.area;
+            document.getElementById('modal-group-title').textContent = g.title;
+            document.getElementById('modal-group-desc').textContent = g.desc;
+            document.getElementById('modal-group-schedule').textContent = g.schedule;
+            document.getElementById('modal-group-req').textContent = g.req;
+
+            const webBtn = document.getElementById('modal-web-btn');
+            if (g.url && g.url !== '#') {
+                webBtn.href = g.url;
+                webBtn.onclick = null;
+            } else {
+                webBtn.href = "#grupos";
+                webBtn.onclick = (e) => {
+                    e.preventDefault();
+                    closeGroupModal();
+                    showToast(`La página web de ${g.title} se habilitará próximamente.`);
+                };
+            }
+
+            const modal = document.getElementById('group-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGroupModal() {
+            const modal = document.getElementById('group-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openWebLink(e, groupName, url) {
+            e.preventDefault();
+            showToast(`La página web oficial de ${groupName} estará disponible muy pronto.`);
+        }
+
+        // Category Filter & Search
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const groupCards = document.querySelectorAll('.group-card');
+        const groupSearch = document.getElementById('group-search');
+        let activeCategory = 'all';
+
+        function applyGroupFilters() {
+            const term = groupSearch.value.toLowerCase().trim();
+            groupCards.forEach(card => {
+                const cat = card.dataset.category;
+                const name = card.dataset.name;
+                const matchCat = activeCategory === 'all' || cat === activeCategory;
+                const matchText = !term || name.includes(term);
+                card.style.display = (matchCat && matchText) ? 'flex' : 'none';
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-parish-burgundy', 'text-white');
+                    b.classList.add('bg-stone-100', 'text-stone-700');
+                });
+                btn.classList.remove('bg-stone-100', 'text-stone-700');
+                btn.classList.add('bg-parish-burgundy', 'text-white');
+                activeCategory = btn.dataset.filter;
+                applyGroupFilters();
+            });
+        });
+
+        groupSearch.addEventListener('input', applyGroupFilters);
+
+        // -----------------------------------------------------------
+        // 5. GALLERY FILTER & LIGHTBOX
+        // -----------------------------------------------------------
+        function filterGallery(cat, btnEl) {
+            document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                b.className = 'gallery-filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-xl text-xs font-semibold';
+            });
+            btnEl.className = 'gallery-filter-btn bg-parish-burgundy text-white px-4 py-2 rounded-xl text-xs font-bold';
+
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.style.display = (cat === 'all' || item.dataset.gcat === cat) ? 'block' : 'none';
+            });
+        }
+
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // -----------------------------------------------------------
+        // 6. VIRTUAL CANDLE WALL
+        // -----------------------------------------------------------
+        const initialCandles = [
+            { name: "Familia Mendoza Salazar", intention: "Por la salud y recuperación de nuestra abuelita Rosa, confiando en la intercesión de Fray Martín.", time: "Hace 18 min" },
+            { name: "Comunidad Juvenil SMP", intention: "Por todos los jóvenes de nuestra Vicaría 2, para que perseveren con alegría en la fe.", time: "Hace 45 min" },
+            { name: "Devotos de San Martín", intention: "En acción de gracias por el trabajo, la unión familiar y el pan de cada día.", time: "Hace 1 hora" }
+        ];
+
+        function renderCandles() {
+            const wall = document.getElementById('candles-wall');
+            wall.innerHTML = '';
+            document.getElementById('candle-counter').textContent = `${initialCandles.length} velas activas`;
+
+            initialCandles.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'bg-stone-800/90 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3.5 shadow-md';
+                div.innerHTML = `
+                    <div class="w-10 h-12 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col items-center justify-center shrink-0">
+                        <i class="fa-solid fa-fire-flame-curved text-amber-400 text-lg candle-flame"></i>
+                        <div class="w-3.5 h-3 bg-amber-100 rounded-xs mt-0.5"></div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-bold text-xs text-parish-gold truncate">${c.name}</h4>
+                            <span class="text-[10px] text-stone-400 shrink-0">${c.time}</span>
+                        </div>
+                        <p class="text-xs text-stone-200 mt-1 leading-relaxed">"${c.intention}"</p>
+                    </div>
+                `;
+                wall.appendChild(div);
+            });
+        }
+
+        document.getElementById('candle-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('candle-name').value.trim();
+            const intention = document.getElementById('candle-intention').value.trim();
+            if (!name || !intention) return;
+            initialCandles.unshift({ name, intention, time: "Ahora mismo" });
+            renderCandles();
+            e.target.reset();
+            showToast("Tu vela virtual ha sido encendida en el altar del Santuario.");
+        });
+
+        // -----------------------------------------------------------
+        // 7. FAQ ACCORDION & WHATSAPP INTENTION FORM
+        // -----------------------------------------------------------
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        document.getElementById('parish-intention-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const topic = document.getElementById('sender-topic').value;
+            const msg = document.getElementById('sender-message').value.trim();
+            const text = encodeURIComponent(`Paz y Bien, Parroquia Santuario San Martín de Porres.\n*Nombre:* ${name}\n*Motivo:* ${topic}\n*Mensaje:* ${msg}`);
+            window.open(`https://wa.me/51904312189?text=${text}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // -----------------------------------------------------------
+        // 8. LIVE CLOCK & NEXT MASS COUNTDOWN
+        // -----------------------------------------------------------
+        function updateLiveClockAndMass() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = now.toLocaleTimeString('es-PE', { hour12: false });
+
+            const day = now.getDay();
+            const massHours = (day === 0) ? [7, 11, 19] : [7, 19];
+            let nextMassDate = null;
+
+            for (const h of massHours) {
+                const candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0);
+                if (candidate > now) {
+                    nextMassDate = candidate;
+                    break;
+                }
+            }
+
+            if (!nextMassDate) {
+                nextMassDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 7, 0, 0);
+            }
+
+            const diffMs = nextMassDate - now;
+            const hrs = Math.floor(diffMs / 3600000);
+            const mins = Math.floor((diffMs % 3600000) / 60000);
+            const labelTime = nextMassDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const isTomorrow = nextMassDate.getDate() !== now.getDate();
+
+            document.getElementById('next-mass-label').textContent = `${isTomorrow ? 'Mañana' : 'Hoy'} • ${labelTime}`;
+            document.getElementById('next-mass-countdown').textContent = `Faltan ${hrs} h ${mins} min para la celebración`;
+        }
+
+        // -----------------------------------------------------------
+        // 9. TOAST NOTIFICATION
+        // -----------------------------------------------------------
+        let toastTimeout = null;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = message;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add('hidden'), 4200);
+        }
+
+        // Initialize All Components
+        renderCalendar();
+        loadTrackUI();
+        renderCandles();
+        updateLiveClockAndMass();
+        setInterval(updateLiveClockAndMass, 1000);
+    </script>
+</body>
+</html>
