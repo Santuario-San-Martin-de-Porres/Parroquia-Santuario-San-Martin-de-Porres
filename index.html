@@ -123,6 +123,7 @@
                 <!-- Desktop Navigation Links -->
                 <div class="hidden xl:flex items-center space-x-4 text-sm font-semibold text-stone-700">
                     <a href="#evangelio" class="hover:text-parish-burgundy transition-colors">Evangelio</a>
+                    <a href="#rosario" class="hover:text-parish-burgundy transition-colors">Rosario</a>
                     <a href="#san-martin" class="hover:text-parish-burgundy transition-colors">San Martín</a>
                     <a href="#historia" class="hover:text-parish-burgundy transition-colors">Historia</a>
                     <a href="#grupos" class="hover:text-parish-burgundy transition-colors">Grupos</a>
@@ -163,6 +164,7 @@
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-stone-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
             <a href="#evangelio" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Evangelio del Día y Reflexión</a>
+            <a href="#rosario" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Santo Rosario del Día</a>
             <a href="#san-martin" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Rincón de San Martín de Porres</a>
             <a href="#historia" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Historia Cronológica</a>
             <a href="#grupos" class="block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-parish-cream hover:text-parish-burgundy">Grupos Parroquiales</a>
@@ -395,6 +397,138 @@
                             <button type="button" onclick="copyDailyGospel()" class="bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-semibold py-2.5 px-3.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors" title="Copiar lectura y oración">
                                 <i class="fa-regular fa-copy"></i><span>Copiar</span>
                             </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SANTO ROSARIO DEL DÍA (ACTUALIZACIÓN AUTOMÁTICA DIARIA) -->
+    <section id="rosario" class="py-16 sm:py-24 bg-white border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-parish-burgundy bg-parish-lightGold/60 px-3.5 py-1.5 rounded-full">
+                    Oración Mariana • Actualización Automática Diaria
+                </span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-stone-900 mt-4">
+                    Santo Rosario del Día
+                </h2>
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-parish-gold"></span>
+                    <i class="fa-solid fa-cross text-parish-gold text-xs"></i>
+                    <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-parish-gold"></span>
+                </div>
+                <p class="text-stone-600 text-sm sm:text-base">
+                    Cada día se seleccionan automáticamente los misterios correspondientes. También puedes elegir otro grupo de misterios si lo deseas.
+                </p>
+            </div>
+
+            <!-- Mystery Type Selector Tabs -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-8" id="rosary-type-tabs">
+                <button type="button" onclick="selectRosaryType('gozosos')" data-rtype="gozosos" class="rosary-type-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all">
+                    Gozosos <span class="text-[11px] font-normal opacity-80">(Lun / Sáb)</span>
+                </button>
+                <button type="button" onclick="selectRosaryType('dolorosos')" data-rtype="dolorosos" class="rosary-type-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all">
+                    Dolorosos <span class="text-[11px] font-normal opacity-80">(Mar / Vie)</span>
+                </button>
+                <button type="button" onclick="selectRosaryType('gloriosos')" data-rtype="gloriosos" class="rosary-type-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all">
+                    Gloriosos <span class="text-[11px] font-normal opacity-80">(Mié / Dom)</span>
+                </button>
+                <button type="button" onclick="selectRosaryType('luminosos')" data-rtype="luminosos" class="rosary-type-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all">
+                    Luminosos <span class="text-[11px] font-normal opacity-80">(Jue)</span>
+                </button>
+            </div>
+
+            <!-- Rosary Main Interactive Card -->
+            <div class="bg-parish-cream rounded-3xl border-2 border-parish-gold/50 shadow-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-parish-burgundy via-parish-darkBurgundy to-parish-burgundy text-white px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+                    <div>
+                        <span id="rosary-today-badge" class="text-[11px] font-bold uppercase tracking-wider text-parish-gold">Misterios de Hoy</span>
+                        <h3 id="rosary-active-title" class="font-cinzel text-xl sm:text-2xl font-bold text-white">Misterios Gozosos</h3>
+                    </div>
+                    <span id="rosary-active-days" class="text-xs font-bold bg-white/15 border border-white/25 px-3.5 py-1.5 rounded-full text-parish-lightGold">
+                        Lunes y Sábados
+                    </span>
+                </div>
+
+                <!-- Reproductor de Audio Completo del Santo Rosario del Día -->
+                <div class="bg-stone-900 text-white px-6 py-5 border-b border-parish-gold/30">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                        <div class="lg:col-span-5 space-y-2.5">
+                            <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-parish-gold bg-white/10 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-headphones"></i>
+                                <span>Audio Completo del Día</span>
+                            </span>
+                            <h4 id="rosary-audio-title" class="font-cinzel text-lg sm:text-xl font-bold text-white">
+                                Santo Rosario en Audio — Misterios Gozosos
+                            </h4>
+                            <p class="text-xs text-stone-300 leading-relaxed">
+                                Escucha y reza el Santo Rosario completo conectado automáticamente a los misterios que corresponden al día de hoy.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <a id="rosary-youtube-link" href="https://www.youtube.com/watch?v=72JzFNB_vcU" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors shadow-sm">
+                                    <i class="fa-brands fa-youtube text-sm"></i>
+                                    <span>Abrir Audio en YouTube</span>
+                                </a>
+                                <button type="button" id="rosary-voice-btn" onclick="toggleRosaryVoice()"
+                                        class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-parish-lightGold border border-parish-gold/40 text-xs font-bold px-3.5 py-2 rounded-xl transition-colors">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <span>Escuchar Meditación</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <div class="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-parish-gold/50 shadow-xl bg-black">
+                                <iframe id="rosary-audio-iframe"
+                                        title="Audio del Santo Rosario del Día"
+                                        src=""
+                                        class="w-full h-full border-0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen
+                                        loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: 5 Mysteries List -->
+                    <div class="lg:col-span-5 space-y-2.5" id="rosary-mysteries-list"></div>
+
+                    <!-- Right: Active Mystery Reflection + Interactive Hail Mary Counter -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-stone-200 flex flex-col justify-between space-y-5 shadow-xs">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span id="rosary-mystery-num" class="text-xs font-extrabold uppercase tracking-wider bg-parish-lightGold/70 text-parish-burgundy px-3 py-1 rounded-full">1º Misterio</span>
+                                <span class="text-xs font-semibold text-stone-500">1 Padre Nuestro • 10 Avemarías • 1 Gloria</span>
+                            </div>
+                            <h4 id="rosary-mystery-name" class="font-cinzel text-xl sm:text-2xl font-bold text-stone-900"></h4>
+                            <p id="rosary-mystery-meditation" class="text-sm text-stone-700 leading-relaxed mt-3 border-l-4 border-parish-gold pl-4 py-1 bg-parish-cream/50 rounded-r-xl"></p>
+                            <p id="rosary-mystery-fruit" class="text-xs font-bold text-parish-burgundy mt-3"></p>
+                        </div>
+
+                        <!-- Interactive Bead Counter -->
+                        <div class="bg-parish-cream rounded-2xl p-5 border border-parish-gold/40">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-stone-700">Contador de Avemarías</span>
+                                <span id="rosary-bead-count" class="text-sm font-black text-parish-burgundy">0 / 10</span>
+                            </div>
+                            <div class="flex flex-wrap justify-center gap-2 mb-4" id="rosary-beads-row"></div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button type="button" onclick="incrementRosaryBead()" class="flex-1 bg-parish-burgundy hover:bg-parish-darkBurgundy text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-hands-praying text-parish-gold"></i><span>Rezar Avemaría (+1)</span>
+                                </button>
+                                <button type="button" onclick="resetRosaryBeads()" class="px-4 py-3 rounded-xl bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 font-semibold text-xs">
+                                    Reiniciar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Opening / Closing Prayers Note -->
+                        <div class="text-[11px] text-stone-500 border-t border-stone-100 pt-3 leading-relaxed">
+                            <strong class="text-stone-700">Guía:</strong> Inicia con la Señal de la Cruz y el Credo. Al terminar cada decena reza el <em>Gloria</em> y la jaculatoria <em>«Oh Jesús mío, perdona nuestros pecados...»</em>. Concluye los 5 misterios con la <em>Salve</em>.
                         </div>
                     </div>
                 </div>
@@ -1186,6 +1320,7 @@
                 <!-- Left: Active Music Player -->
                 <div class="lg:col-span-5 bg-stone-800/90 border border-parish-gold/40 rounded-3xl p-6 sm:p-8 shadow-2xl">
                     <div class="flex flex-col items-center text-center">
+                        <audio id="parish-audio-player" preload="metadata"></audio>
                         <div id="music-disc-ring" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-stone-900 border-4 border-parish-gold flex items-center justify-center shadow-2xl mb-5 overflow-hidden">
                             <img id="current-track-cover" src="cancion1.jpg"
                                  onerror="this.onerror=null; this.src='https://placehold.co/400x400/5B1424/D4AF37?text=Alma+Misionera';"
@@ -1546,6 +1681,7 @@
                 <div class="flex flex-wrap gap-4 justify-start md:justify-center text-xs font-semibold">
                     <a href="#inicio" class="hover:text-parish-gold transition-colors">Inicio</a>
                     <a href="#evangelio" class="hover:text-parish-gold transition-colors">Evangelio</a>
+                    <a href="#rosario" class="hover:text-parish-gold transition-colors">Rosario</a>
                     <a href="#san-martin" class="hover:text-parish-gold transition-colors">San Martín</a>
                     <a href="#historia" class="hover:text-parish-gold transition-colors">Historia</a>
                     <a href="#grupos" class="hover:text-parish-gold transition-colors">Grupos</a>
@@ -2220,57 +2356,86 @@
             {
                 tag: "1º Canto Parroquial",
                 title: "Alma Misionera",
-                artist: "Canto Misionero Parroquial",
-                duration: "3:48",
+                artist: "Almas Misas",
+                duration: "3:45",
+                audio: "cancion1.mp3",
                 cover: "cancion1.jpg",
-                fallback: "https://placehold.co/400x400/5B1424/D4AF37?text=cancion1.jpg",
-                lyrics: "Canto de envío y entrega generosa al Señor, expresando el deseo de anunciar el Evangelio con alegría allí donde más se necesita esperanza y fe."
+                fallback: "https://placehold.co/400x400/5B1424/D4AF37?text=Alma+Misionera",
+                lyrics: "Oración de entrega generosa que nos invita a llevar la Palabra y el amor de Cristo a quienes aún no lo conocen."
             },
             {
                 tag: "2º Canto Parroquial",
                 title: "Pescador de Hombres",
-                artist: "Canto Vocacional y Litúrgico",
-                duration: "3:55",
+                artist: "Almas Misas",
+                duration: "4:10",
+                audio: "cancion2.mp3",
                 cover: "cancion2.jpg",
-                fallback: "https://placehold.co/400x400/1e3a8a/D4AF37?text=cancion2.jpg",
-                lyrics: "Canto tradicional de vocación inspirado en la llamada de Jesús junto al lago, invitándonos a dejar nuestras seguridades y seguirlo con confianza."
+                fallback: "https://placehold.co/400x400/065f46/F4E6B8?text=Pescador+de+Hombres",
+                lyrics: "Canto vocacional que recuerda el llamado personal de Jesús a seguirle con confianza y alegría."
             },
             {
-                tag: "3º Pastoral Juvenil (PJ)",
+                tag: "3º Canto • Pastoral Juvenil",
                 title: "Baila y Déjate de Historias",
-                artist: "Hakuna Group Music",
-                duration: "3:52",
+                artist: "Hakuna",
+                duration: "3:30",
+                audio: "cancion3.mp3",
                 cover: "cancion3.jpg",
-                fallback: "https://placehold.co/400x400/dc2626/F4E6B8?text=cancion3.jpg",
-                lyrics: "Canto juvenil lleno de dinamismo que invita a los jóvenes de nuestra Pastoral Juvenil a vivir la fe con entusiasmo, libertad y entrega alegre."
+                fallback: "https://placehold.co/400x400/dc2626/F4E6B8?text=Hakuna",
+                lyrics: "Canto lleno de alegría juvenil que nos anima a vivir la fe con entusiasmo, esperanza y corazón abierto."
             },
             {
-                tag: "4º Catequesis de Confirmación",
-                title: "Hasta la Locura",
-                artist: "Banda Huellas",
-                duration: "3:45",
+                tag: "4º Canto Parroquial",
+                title: "Contigo María",
+                artist: "Athenas",
+                duration: "4:15",
+                audio: "cancion4.mp3",
                 cover: "cancion4.jpg",
-                fallback: "https://placehold.co/400x400/ea580c/F4E6B8?text=cancion4.jpg",
-                lyrics: "Canto de adoración y amor profundo a Jesús que acompaña los retiros y encuentros de preparación de la Catequesis de Confirmación Juvenil."
+                fallback: "https://placehold.co/400x400/1e40af/F4E6B8?text=Contigo+Maria",
+                lyrics: "Canto mariano de confianza y consagración que nos invita a caminar de la mano de la Santísima Virgen María hacia el corazón de Jesús."
             },
             {
                 tag: "5º Canto Parroquial",
-                title: "Canto Parroquial V (Próximamente)",
-                artist: "Coro Parroquial Santuario SMP",
-                duration: "3:40",
+                title: "Nadie Te Ama Como Yo",
+                artist: "Martín Valverde",
+                duration: "5:00",
+                audio: "cancion5.mp3",
                 cover: "cancion5.jpg",
-                fallback: "https://placehold.co/400x400/4c1d95/F4E6B8?text=cancion5.jpg",
-                lyrics: "Espacio reservado para la quinta canción del cantoral de nuestra Parroquia Santuario San Martín de Porres."
+                fallback: "https://placehold.co/400x400/4c1d95/F4E6B8?text=Nadie+Te+Ama",
+                lyrics: "Profundo canto de oración que nos recuerda el amor incondicional y fiel de Jesucristo entregado en la cruz por cada uno de nosotros."
             }
         ];
 
+        const audioPlayer = document.getElementById('parish-audio-player');
         let currentTrackIdx = 0;
         let isTrackPlaying = false;
-        let simProgress = 0;
-        let simInterval = null;
+
+        function formatAudioTime(seconds) {
+            if (!seconds || isNaN(seconds)) return '0:00';
+            const m = Math.floor(seconds / 60);
+            const s = String(Math.floor(seconds % 60)).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        if (audioPlayer) {
+            audioPlayer.addEventListener('timeupdate', () => {
+                if (audioPlayer.duration) {
+                    const pct = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                    document.getElementById('music-progress-bar').style.width = `${pct}%`;
+                    document.getElementById('music-current-time').textContent = formatAudioTime(audioPlayer.currentTime);
+                    document.getElementById('music-duration').textContent = formatAudioTime(audioPlayer.duration);
+                }
+            });
+            audioPlayer.addEventListener('ended', () => {
+                nextTrack();
+                audioPlayer.play().catch(() => {});
+            });
+        }
 
         function loadTrackUI() {
             const track = parishTracks[currentTrackIdx];
+            if (audioPlayer && audioPlayer.getAttribute('src') !== track.audio) {
+                audioPlayer.src = track.audio;
+            }
             const coverEl = document.getElementById('current-track-cover');
             coverEl.src = track.cover;
             coverEl.onerror = function() {
@@ -2311,52 +2476,64 @@
 
         function selectTrack(idx) {
             currentTrackIdx = idx;
-            simProgress = 0;
             document.getElementById('music-progress-bar').style.width = '0%';
             document.getElementById('music-current-time').textContent = '0:00';
             loadTrackUI();
-            if (!isTrackPlaying) togglePlayTrack();
+            if (audioPlayer) {
+                audioPlayer.play().then(() => {
+                    isTrackPlaying = true;
+                    document.getElementById('play-pause-btn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+                    document.getElementById('music-disc-ring').classList.add('music-playing-ring');
+                }).catch(() => {
+                    isTrackPlaying = false;
+                    showToast(`Sube el archivo "${parishTracks[currentTrackIdx].audio}" a GitHub para escucharlo.`);
+                });
+            }
         }
 
         function togglePlayTrack() {
-            isTrackPlaying = !isTrackPlaying;
             const btn = document.getElementById('play-pause-btn');
             const ring = document.getElementById('music-disc-ring');
-            if (isTrackPlaying) {
-                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
-                ring.classList.add('music-playing-ring');
-                simInterval = setInterval(() => {
-                    simProgress = (simProgress + 1) % 101;
-                    document.getElementById('music-progress-bar').style.width = `${simProgress}%`;
-                    const totalSecs = Math.floor((simProgress / 100) * 225);
-                    const m = Math.floor(totalSecs / 60);
-                    const s = String(totalSecs % 60).padStart(2, '0');
-                    document.getElementById('music-current-time').textContent = `${m}:${s}`;
-                }, 1000);
+            if (!audioPlayer) return;
+
+            if (audioPlayer.paused) {
+                audioPlayer.play().then(() => {
+                    isTrackPlaying = true;
+                    btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                    ring.classList.add('music-playing-ring');
+                }).catch(() => {
+                    isTrackPlaying = false;
+                    showToast(`Sube el archivo "${parishTracks[currentTrackIdx].audio}" a GitHub para escucharlo.`);
+                });
             } else {
+                audioPlayer.pause();
+                isTrackPlaying = false;
                 btn.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
                 ring.classList.remove('music-playing-ring');
-                clearInterval(simInterval);
             }
         }
 
         function nextTrack() {
             currentTrackIdx = (currentTrackIdx + 1) % parishTracks.length;
-            simProgress = 0;
             loadTrackUI();
+            if (isTrackPlaying && audioPlayer) {
+                audioPlayer.play().catch(() => {});
+            }
         }
 
         function prevTrack() {
             currentTrackIdx = (currentTrackIdx - 1 + parishTracks.length) % parishTracks.length;
-            simProgress = 0;
             loadTrackUI();
+            if (isTrackPlaying && audioPlayer) {
+                audioPlayer.play().catch(() => {});
+            }
         }
 
         function seekTrack(e) {
+            if (!audioPlayer || !audioPlayer.duration) return;
             const rect = e.currentTarget.getBoundingClientRect();
-            const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-            simProgress = Math.round(pct);
-            document.getElementById('music-progress-bar').style.width = `${simProgress}%`;
+            const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            audioPlayer.currentTime = pct * audioPlayer.duration;
         }
 
         // -----------------------------------------------------------
@@ -2587,52 +2764,26 @@
         // 11. AUXILIARY INTERACTIVE FUNCTIONS (TOAST, TABS, GALLERY,
         //     VIRTUAL CANDLES, FAQ, LIVE MASS CLOCK, CONTACT FORM)
         // -----------------------------------------------------------
-        let toastTimeout = null;
+        let toastTimer = null;
         function showToast(message) {
             const box = document.getElementById('toast-box');
             const text = document.getElementById('toast-text');
             if (!box || !text) return;
             text.textContent = message;
             box.classList.remove('hidden');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 box.classList.add('hidden');
-            }, 3500);
+            }, 3800);
         }
 
-        function shareDailyGospelWhatsApp() {
-            if (!currentDailyGospelObj) return;
-            const msg = `📖 *Evangelio del Día (${currentDailyGospelObj.date})*\n_${currentDailyGospelObj.ref}_\n\n${currentDailyGospelObj.verse}\n\n☀️ *Reflexión:* ${currentDailyGospelObj.reflection}\n🙏 *Oración:* ${currentDailyGospelObj.prayer}\n\n— Parroquia Santuario San Martín de Porres`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-        }
+        function switchSaintTab(tabKey, activeBtn) {
+            document.querySelectorAll('.saint-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`saint-panel-${tabKey}`);
+            if (panel) panel.classList.remove('hidden');
 
-        function copyDailyGospel() {
-            if (!currentDailyGospelObj) return;
-            const textToCopy = `Evangelio del Día (${currentDailyGospelObj.date})\n${currentDailyGospelObj.ref}\n\n${currentDailyGospelObj.verse}\n\nReflexión: ${currentDailyGospelObj.reflection}\nOración: ${currentDailyGospelObj.prayer}`;
-            const tempArea = document.createElement('textarea');
-            tempArea.value = textToCopy;
-            tempArea.style.position = 'fixed';
-            tempArea.style.opacity = '0';
-            document.body.appendChild(tempArea);
-            tempArea.select();
-            try {
-                document.execCommand('copy');
-                showToast('Evangelio y oración copiados al portapapeles.');
-            } catch (err) {
-                showToast('No se pudo copiar el texto automáticamente.');
-            }
-            document.body.removeChild(tempArea);
-        }
-
-        function switchSaintTab(tabName, activeBtn) {
-            document.querySelectorAll('.saint-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            const target = document.getElementById(`saint-panel-${tabName}`);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.saint-tab-btn').forEach(btn => {
-                btn.className = 'saint-tab-btn bg-white text-stone-700 hover:bg-stone-100 border border-stone-200 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
+            document.querySelectorAll('.saint-tab-btn').forEach(b => {
+                b.className = 'saint-tab-btn bg-white text-stone-700 hover:bg-stone-100 border border-stone-200 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
             });
             if (activeBtn) {
                 activeBtn.className = 'saint-tab-btn bg-parish-burgundy text-white px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-2';
@@ -2644,8 +2795,8 @@
                 const cat = item.getAttribute('data-gcat');
                 item.style.display = (category === 'all' || cat === category) ? 'block' : 'none';
             });
-            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
-                btn.className = 'gallery-filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-xl text-xs font-semibold';
+            document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                b.className = 'gallery-filter-btn bg-white text-stone-700 border border-stone-200 px-4 py-2 rounded-xl text-xs font-semibold';
             });
             if (activeBtn) {
                 activeBtn.className = 'gallery-filter-btn bg-parish-burgundy text-white px-4 py-2 rounded-xl text-xs font-bold';
@@ -2660,7 +2811,7 @@
             img.src = src;
             img.onerror = function() {
                 this.onerror = null;
-                this.src = 'https://placehold.co/800x600/5B1424/D4AF37?text=Parroquia+San+Martin+de+Porres';
+                this.src = `https://placehold.co/800x600/5B1424/D4AF37?text=${encodeURIComponent(src)}`;
             };
             cap.textContent = caption;
             modal.classList.remove('hidden');
@@ -2676,79 +2827,73 @@
 
         function toggleFaq(btn) {
             const item = btn.closest('.faq-item');
-            const answer = item ? item.querySelector('.faq-answer') : null;
+            if (!item) return;
+            const answer = item.querySelector('.faq-answer');
             const icon = btn.querySelector('i');
-            if (!answer) return;
             const isHidden = answer.classList.contains('hidden');
             answer.classList.toggle('hidden');
-            if (icon) {
-                icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
-            }
+            if (icon) icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        // Virtual Candles (Persistent in localStorage for 3 months / 90 days)
-        const CANDLES_STORAGE_KEY = 'smp_parish_virtual_candles_v2';
+        function shareDailyGospelWhatsApp() {
+            if (!currentDailyGospelObj) return;
+            const msg = `*Evangelio del Día* (${currentDailyGospelObj.date})\n*${currentDailyGospelObj.ref}*\n\n${currentDailyGospelObj.verse.slice(0, 600)}...\n\n*Oración:* ${currentDailyGospelObj.prayer}\n\n— Parroquia Santuario San Martín de Porres`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyDailyGospel() {
+            if (!currentDailyGospelObj) return;
+            const text = `Evangelio del Día (${currentDailyGospelObj.date})\n${currentDailyGospelObj.ref}\n\n${currentDailyGospelObj.verse}\n\nReflexión: ${currentDailyGospelObj.reflection}\nOración: ${currentDailyGospelObj.prayer}`;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Evangelio y oración copiados al portapapeles.');
+            } catch (err) {
+                showToast('No se pudo copiar el texto.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Virtual Candles (Persistent for 3 Months / 90 Days)
+        const CANDLES_STORAGE_KEY = 'parish_virtual_candles_v2';
         const THREE_MONTHS_MS = 90 * 24 * 60 * 60 * 1000;
 
-        function getDefaultCandles() {
-            const now = Date.now();
-            return [
-                {
-                    name: "Familia Parroquial SMP",
-                    intention: "Por la salud de todos los enfermos de nuestra Vicaría 2 y la paz en nuestros hogares.",
-                    createdAt: now
-                },
-                {
-                    name: "Devotos de San Martín",
-                    intention: "En acción de gracias por las bendiciones recibidas por intercesión de Fray Martín.",
-                    createdAt: now
-                },
-                {
-                    name: "Juventud del Santuario",
-                    intention: "Por las vocaciones sacerdotales, religiosas y el caminar de los jóvenes en la fe.",
-                    createdAt: now
-                }
-            ];
-        }
+        const defaultCandles = [
+            { name: "Comunidad Parroquial", intention: "Por la salud y paz de todas las familias de nuestra Vicaría 2.", createdAt: Date.now() - 86400000 * 2 },
+            { name: "Devotos de San Martín", intention: "En acción de gracias por las bendiciones recibidas en este año.", createdAt: Date.now() - 86400000 * 5 },
+            { name: "Grupo de Oración", intention: "Por las vocaciones sacerdotales y religiosas en la Diócesis de Carabayllo.", createdAt: Date.now() - 86400000 * 8 }
+        ];
 
-        function loadActiveCandles() {
-            const now = Date.now();
-            let candles = [];
+        function loadCandles() {
             try {
                 const raw = localStorage.getItem(CANDLES_STORAGE_KEY);
-                if (raw) {
-                    candles = JSON.parse(raw);
-                } else {
-                    candles = getDefaultCandles();
-                    localStorage.setItem(CANDLES_STORAGE_KEY, JSON.stringify(candles));
+                let candles = raw ? JSON.parse(raw) : null;
+                if (!Array.isArray(candles)) {
+                    candles = defaultCandles;
                 }
+                const now = Date.now();
+                const valid = candles.filter(c => c && c.createdAt && (now - c.createdAt) < THREE_MONTHS_MS);
+                localStorage.setItem(CANDLES_STORAGE_KEY, JSON.stringify(valid));
+                return valid;
             } catch (e) {
-                candles = getDefaultCandles();
+                return defaultCandles;
             }
-
-            const validCandles = candles.filter(c => c && typeof c.createdAt === 'number' && (now - c.createdAt) < THREE_MONTHS_MS);
-            if (validCandles.length !== candles.length) {
-                try {
-                    localStorage.setItem(CANDLES_STORAGE_KEY, JSON.stringify(validCandles));
-                } catch (e) {}
-            }
-            return validCandles;
         }
 
-        function formatPublishDate(timestamp) {
-            const d = new Date(timestamp);
+        function saveCandles(candles) {
+            try {
+                localStorage.setItem(CANDLES_STORAGE_KEY, JSON.stringify(candles));
+            } catch (e) {}
+        }
+
+        function formatCandleDate(ts) {
+            const d = new Date(ts);
             const day = String(d.getDate()).padStart(2, '0');
             const mon = monthNames[d.getMonth()].slice(0, 3).toLowerCase();
             return `${day} ${mon} ${d.getFullYear()}`;
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
         }
 
         function renderCandles() {
@@ -2756,25 +2901,28 @@
             const counter = document.getElementById('candle-counter');
             if (!wall || !counter) return;
 
-            const candles = loadActiveCandles();
+            const candles = loadCandles();
             counter.textContent = `${candles.length} ${candles.length === 1 ? 'vela activa' : 'velas activas'}`;
             wall.innerHTML = '';
 
+            if (candles.length === 0) {
+                wall.innerHTML = `<div class="sm:col-span-2 bg-stone-800/60 border border-stone-700 rounded-2xl p-6 text-center text-stone-400 text-sm">Aún no hay velas encendidas. Sé el primero en elevar tu intención.</div>`;
+                return;
+            }
+
             candles.forEach(c => {
                 const card = document.createElement('div');
-                card.className = 'bg-stone-800/80 border border-parish-gold/30 rounded-2xl p-4 flex items-start gap-3.5 shadow-lg';
+                card.className = "bg-stone-800/90 border border-parish-gold/30 rounded-2xl p-4 flex items-start gap-3.5 shadow-lg";
                 card.innerHTML = `
-                    <div class="w-10 h-12 rounded-xl bg-stone-900 border border-parish-gold/40 flex flex-col items-center justify-end pb-1.5 shrink-0">
-                        <i class="fa-solid fa-fire text-amber-400 text-base candle-flame"></i>
-                        <div class="w-3.5 h-4 bg-amber-100 rounded-t-xs mt-0.5"></div>
+                    <div class="w-10 h-14 rounded-xl bg-stone-900 border border-stone-700 flex flex-col items-center justify-end pb-1.5 shrink-0 relative">
+                        <div class="candle-flame w-3 h-5 rounded-full bg-gradient-to-t from-orange-500 via-amber-400 to-yellow-200 shadow-[0_0_12px_rgba(251,191,36,0.8)]"></div>
+                        <div class="w-4 h-6 bg-amber-50 rounded-sm mt-0.5 border border-amber-200/70"></div>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <h4 class="font-bold text-sm text-parish-lightGold truncate">${escapeHtml(c.name)}</h4>
-                        </div>
-                        <p class="text-xs text-stone-300 mt-1 leading-relaxed break-words">${escapeHtml(c.intention)}</p>
-                        <span class="inline-block text-[10px] font-semibold text-stone-400 mt-2">
-                            <i class="fa-regular fa-calendar mr-1 text-parish-gold"></i>Publicado el ${formatPublishDate(c.createdAt)}
+                        <h4 class="font-bold text-parish-lightGold text-sm truncate">${String(c.name || '').replace(/</g, '&lt;')}</h4>
+                        <p class="text-xs text-stone-300 mt-1 leading-relaxed break-words">${String(c.intention || '').replace(/</g, '&lt;')}</p>
+                        <span class="inline-block text-[10px] text-stone-400 mt-2">
+                            <i class="fa-regular fa-calendar mr-1 text-parish-gold/80"></i>Publicado el ${formatCandleDate(c.createdAt)}
                         </span>
                     </div>
                 `;
@@ -2787,35 +2935,17 @@
             candleForm.addEventListener('submit', e => {
                 e.preventDefault();
                 const nameInput = document.getElementById('candle-name');
-                const intInput = document.getElementById('candle-intention');
+                const intentionInput = document.getElementById('candle-intention');
                 const name = nameInput.value.trim();
-                const intention = intInput.value.trim();
+                const intention = intentionInput.value.trim();
                 if (!name || !intention) return;
 
-                const candles = loadActiveCandles();
+                const candles = loadCandles();
                 candles.unshift({ name, intention, createdAt: Date.now() });
-                try {
-                    localStorage.setItem(CANDLES_STORAGE_KEY, JSON.stringify(candles));
-                } catch (err) {}
-
-                nameInput.value = '';
-                intInput.value = '';
+                saveCandles(candles);
                 renderCandles();
-                showToast('Tu vela virtual ha sido encendida en el Santuario.');
-            });
-        }
-
-        // Contact / Mass Intention Form -> WhatsApp
-        const intentionForm = document.getElementById('parish-intention-form');
-        if (intentionForm) {
-            intentionForm.addEventListener('submit', e => {
-                e.preventDefault();
-                const name = document.getElementById('sender-name').value.trim();
-                const topic = document.getElementById('sender-topic').value;
-                const message = document.getElementById('sender-message').value.trim();
-                if (!name || !message) return;
-                const text = `Paz y Bien, soy ${name}.\n*Motivo:* ${topic}\n*Mensaje:* ${message}`;
-                window.open(`https://wa.me/51904312189?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+                candleForm.reset();
+                showToast('Tu vela ha sido encendida en el Santuario por 3 meses.');
             });
         }
 
@@ -2823,42 +2953,364 @@
         function updateLiveClockAndMass() {
             const now = new Date();
             const clockEl = document.getElementById('live-clock');
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+
             const labelEl = document.getElementById('next-mass-label');
-            const countEl = document.getElementById('next-mass-countdown');
-            if (!clockEl || !labelEl || !countEl) return;
+            const countdownEl = document.getElementById('next-mass-countdown');
+            if (!labelEl || !countdownEl) return;
 
-            clockEl.textContent = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-
-            const isSunday = now.getDay() === 0;
-            const todayHours = isSunday ? [7, 11, 19] : [7, 19];
+            const scheduleForDay = (dow) => (dow === 0 ? [7, 11, 19] : [7, 19]);
             let nextMass = null;
+            for (let add = 0; add <= 7; add++) {
+                const candidateDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add);
+                const hours = scheduleForDay(candidateDay.getDay());
+                for (const h of hours) {
+                    const candidate = new Date(candidateDay.getFullYear(), candidateDay.getMonth(), candidateDay.getDate(), h, 0, 0);
+                    if (candidate > now) {
+                        nextMass = { date: candidate, isToday: add === 0, isTomorrow: add === 1 };
+                        break;
+                    }
+                }
+                if (nextMass) break;
+            }
 
-            for (const h of todayHours) {
-                const candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0);
-                if (candidate > now) {
-                    nextMass = candidate;
-                    break;
+            if (nextMass) {
+                const timeStr = nextMass.date.toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', hour12: true });
+                const dayLabel = nextMass.isToday ? 'Hoy' : (nextMass.isTomorrow ? 'Mañana' : monthNames[nextMass.date.getMonth()]);
+                labelEl.textContent = `${dayLabel} • ${timeStr}`;
+
+                const diffMs = nextMass.date - now;
+                const diffH = Math.floor(diffMs / 3600000);
+                const diffM = Math.floor((diffMs % 3600000) / 60000);
+                countdownEl.textContent = `Faltan ${diffH}h ${diffM}min para iniciar`;
+            }
+        }
+
+        // Contact / Intention Form -> WhatsApp
+        const intentionForm = document.getElementById('parish-intention-form');
+        if (intentionForm) {
+            intentionForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const topic = document.getElementById('sender-topic').value;
+                const message = document.getElementById('sender-message').value.trim();
+                const text = `Paz y Bien, soy *${name}*.\n*Motivo:* ${topic}\n*Mensaje:* ${message}`;
+                window.open(`https://wa.me/51904312189?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+            });
+        }
+
+        // -----------------------------------------------------------
+        // 12. SANTO ROSARIO DEL DÍA (ACTUALIZACIÓN AUTOMÁTICA DIARIA)
+        // -----------------------------------------------------------
+        const rosaryData = {
+            gozosos: {
+                title: "Misterios Gozosos",
+                days: "Lunes y Sábados",
+                youtubeId: "72JzFNB_vcU",
+                audioTitle: "Santo Rosario en Audio — Misterios Gozosos (Lun y Sáb)",
+                mysteries: [
+                    {
+                        name: "La Encarnación del Hijo de Dios",
+                        meditation: "El ángel Gabriel anuncia a María que concebirá al Hijo del Altísimo, y ella responde con fe: «Hágase en mí según tu palabra».",
+                        fruit: "Fruto del misterio: La humildad."
+                    },
+                    {
+                        name: "La Visitación de Nuestra Señora a su prima Isabel",
+                        meditation: "María parte sin demora a servir a su prima Isabel, llevando en su vientre la alegría de la salvación.",
+                        fruit: "Fruto del misterio: La caridad con el prójimo."
+                    },
+                    {
+                        name: "El Nacimiento del Hijo de Dios en Belén",
+                        meditation: "El Salvador nace en la sencillez de un pesebre, iluminando la noche del mundo con su paz y ternura.",
+                        fruit: "Fruto del misterio: El desprendimiento y amor a la pobreza."
+                    },
+                    {
+                        name: "La Presentación de Jesús en el Templo",
+                        meditation: "María y José ofrecen al Niño Dios al Padre, y Simeón lo proclama luz para alumbrar a las naciones.",
+                        fruit: "Fruto del misterio: La obediencia y pureza de corazón."
+                    },
+                    {
+                        name: "El Niño Jesús perdido y hallado en el Templo",
+                        meditation: "Después de tres días de búsqueda angustiosa, María y José encuentran a Jesús ocupándose en las cosas de su Padre.",
+                        fruit: "Fruto del misterio: La búsqueda constante de Dios."
+                    }
+                ]
+            },
+            dolorosos: {
+                title: "Misterios Dolorosos",
+                days: "Martes y Viernes",
+                youtubeId: "7FsW_Jh8bf8",
+                audioTitle: "Santo Rosario en Audio — Misterios Dolorosos (Mar y Vie)",
+                mysteries: [
+                    {
+                        name: "La Oración de Jesús en el Huerto",
+                        meditation: "En Getsemaní, Jesús ora con profunda entrega al Padre: «No se haga mi voluntad, sino la tuya».",
+                        fruit: "Fruto del misterio: El dolor de nuestros pecados y la oración."
+                    },
+                    {
+                        name: "La Flagelación del Señor",
+                        meditation: "Cristo soporta con mansedumbre los azotes, ofreciendo su sufrimiento por la redención de la humanidad.",
+                        fruit: "Fruto del misterio: La fortaleza y el dominio propio."
+                    },
+                    {
+                        name: "La Coronación de Espinas",
+                        meditation: "Burlado y coronado de espinas, Jesús reina con amor humilde y paciencia infinita.",
+                        fruit: "Fruto del misterio: La humildad ante las ofensas."
+                    },
+                    {
+                        name: "Jesús con la Cruz a cuestas",
+                        meditation: "Cargando el madero hacia el Calvario, el Señor nos invita a tomar nuestra cruz diaria con valentía.",
+                        fruit: "Fruto del misterio: La paciencia en las pruebas."
+                    },
+                    {
+                        name: "La Crucifixión y Muerte de Jesús",
+                        meditation: "En lo alto de la cruz, Jesús nos entrega a María como Madre y da su vida para salvarnos.",
+                        fruit: "Fruto del misterio: El amor sin medida a Dios y al prójimo."
+                    }
+                ]
+            },
+            gloriosos: {
+                title: "Misterios Gloriosos",
+                days: "Miércoles y Domingos",
+                youtubeId: "z_iVG1Z8-EU",
+                audioTitle: "Santo Rosario en Audio — Misterios Gloriosos (Mié y Dom)",
+                mysteries: [
+                    {
+                        name: "La Resurrección del Señor",
+                        meditation: "Al tercer día Cristo vence a la muerte y al pecado, llenando a sus discípulos de esperanza viva.",
+                        fruit: "Fruto del misterio: La fe y la alegría pascual."
+                    },
+                    {
+                        name: "La Ascensión del Señor al Cielo",
+                        meditation: "Jesús sube al cielo y promete permanecer con nosotros todos los días hasta el fin del mundo.",
+                        fruit: "Fruto del misterio: La esperanza en la vida eterna."
+                    },
+                    {
+                        name: "La Venida del Espíritu Santo en Pentecostés",
+                        meditation: "El Espíritu Santo desciende sobre María y los Apóstoles, fortaleciéndolos para anunciar el Evangelio.",
+                        fruit: "Fruto del misterio: Los dones del Espíritu Santo."
+                    },
+                    {
+                        name: "La Asunción de María al Cielo",
+                        meditation: "La Virgen María es elevada en cuerpo y alma a la gloria celestial junto a su Hijo.",
+                        fruit: "Fruto del misterio: La gracia de una buena muerte."
+                    },
+                    {
+                        name: "La Coronación de María como Reina y Señora",
+                        meditation: "María brilla como Reina de toda la creación y Madre solícita que intercede siempre por nosotros.",
+                        fruit: "Fruto del misterio: La devoción filial a la Virgen María."
+                    }
+                ]
+            },
+            luminosos: {
+                title: "Misterios Luminosos",
+                days: "Jueves",
+                youtubeId: "9jfXKoC070s",
+                audioTitle: "Santo Rosario en Audio — Misterios Luminosos (Jueves)",
+                mysteries: [
+                    {
+                        name: "El Bautismo de Jesús en el Jordán",
+                        meditation: "El Padre proclama desde el cielo: «Este es mi Hijo amado, en quien me complazco».",
+                        fruit: "Fruto del misterio: La fidelidad a nuestras promesas bautismales."
+                    },
+                    {
+                        name: "La Autorrevelación en las Bodas de Caná",
+                        meditation: "Por intercesión de María, Jesús transforma el agua en vino bueno y nos dice ella: «Haced lo que Él os diga».",
+                        fruit: "Fruto del misterio: La confianza en la intercesión de María."
+                    },
+                    {
+                        name: "El Anuncio del Reino de Dios invitando a la conversión",
+                        meditation: "Jesús predica la buena nueva del Reino, perdona pecados y llama a todos a renovar su corazón.",
+                        fruit: "Fruto del misterio: La conversión sincera."
+                    },
+                    {
+                        name: "La Transfiguración del Señor",
+                        meditation: "En el monte Tabor, el rostro de Cristo resplandece de gloria para fortalecer la fe de sus discípulos.",
+                        fruit: "Fruto del misterio: El deseo de santidad y oración."
+                    },
+                    {
+                        name: "La Institución de la Eucaristía",
+                        meditation: "En la Última Cena, Jesús nos deja su Cuerpo y su Sangre como alimento eterno de amor y unidad.",
+                        fruit: "Fruto del misterio: El amor y adoración a la Eucaristía."
+                    }
+                ]
+            }
+        };
+
+        function getTodayRosaryType() {
+            const dow = new Date().getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+            if (dow === 1 || dow === 6) return 'gozosos';
+            if (dow === 2 || dow === 5) return 'dolorosos';
+            if (dow === 4) return 'luminosos';
+            return 'gloriosos';
+        }
+
+        let currentRosaryType = getTodayRosaryType();
+        let currentMysteryIdx = 0;
+        let currentBeadCount = 0;
+        let loadedRosaryVideoId = '';
+
+        function toggleRosaryVoice() {
+            const btn = document.getElementById('rosary-voice-btn');
+            if (!('speechSynthesis' in window)) {
+                showToast('Tu navegador no soporta lectura por voz. Usa el reproductor de audio superior.');
+                return;
+            }
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Escuchar Meditación</span>';
+                return;
+            }
+            const data = rosaryData[currentRosaryType];
+            const m = data.mysteries[currentMysteryIdx];
+            const textToSpeak = `${data.title}. ${currentMysteryIdx + 1}º Misterio: ${m.name}. ${m.meditation} ${m.fruit}`;
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'es-PE';
+            utterance.rate = 0.95;
+            utterance.onend = () => {
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Escuchar Meditación</span>';
+            };
+            utterance.onerror = () => {
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Escuchar Meditación</span>';
+            };
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-stop"></i><span>Detener Voz</span>';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function selectRosaryType(type) {
+            if (!rosaryData[type]) return;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            currentRosaryType = type;
+            currentMysteryIdx = 0;
+            currentBeadCount = 0;
+            renderRosary();
+        }
+
+        function selectRosaryMystery(idx) {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            currentMysteryIdx = idx;
+            currentBeadCount = 0;
+            renderRosary();
+        }
+
+        function incrementRosaryBead() {
+            if (currentBeadCount < 10) {
+                currentBeadCount++;
+                renderRosaryBeads();
+                if (currentBeadCount === 10) {
+                    showToast('Decena completada. Reza el Gloria y la jaculatoria.');
+                }
+            } else {
+                if (currentMysteryIdx < 4) {
+                    currentMysteryIdx++;
+                    currentBeadCount = 0;
+                    renderRosary();
+                    showToast(`Avanzaste al ${currentMysteryIdx + 1}º Misterio.`);
+                } else {
+                    showToast('¡Has completado los 5 misterios del Santo Rosario!');
                 }
             }
+        }
 
-            if (!nextMass) {
-                const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 7, 0, 0);
-                nextMass = tomorrow;
+        function resetRosaryBeads() {
+            currentBeadCount = 0;
+            renderRosaryBeads();
+        }
+
+        function renderRosaryBeads() {
+            const countEl = document.getElementById('rosary-bead-count');
+            const rowEl = document.getElementById('rosary-beads-row');
+            if (!countEl || !rowEl) return;
+            countEl.textContent = `${currentBeadCount} / 10`;
+            rowEl.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const bead = document.createElement('button');
+                bead.type = 'button';
+                bead.onclick = () => {
+                    currentBeadCount = i;
+                    renderRosaryBeads();
+                };
+                const active = i <= currentBeadCount;
+                bead.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[11px] font-bold transition-all border ${
+                    active
+                        ? 'bg-parish-burgundy text-parish-gold border-parish-gold scale-105 shadow-sm'
+                        : 'bg-white text-stone-400 border-stone-300 hover:border-parish-burgundy'
+                }`;
+                bead.textContent = i;
+                rowEl.appendChild(bead);
+            }
+        }
+
+        function renderRosary() {
+            const data = rosaryData[currentRosaryType];
+            const todayType = getTodayRosaryType();
+            if (!data) return;
+
+            const daysOfWeek = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+            const todayName = daysOfWeek[new Date().getDay()];
+
+            document.querySelectorAll('.rosary-type-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-rtype') === currentRosaryType;
+                btn.className = isSelected
+                    ? 'rosary-type-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border bg-parish-burgundy text-parish-gold border-parish-burgundy shadow-sm transition-all'
+                    : 'rosary-type-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border bg-white text-stone-700 border-stone-200 hover:bg-stone-100 transition-all';
+            });
+
+            document.getElementById('rosary-today-badge').textContent =
+                currentRosaryType === todayType
+                    ? `Hoy es ${todayName} • Misterios Automáticos del Día`
+                    : `Selección Manual (Hoy es ${todayName})`;
+            document.getElementById('rosary-active-title').textContent = data.title;
+            document.getElementById('rosary-active-days').textContent = data.days;
+
+            // Update connected Rosary Audio player only when mystery group changes
+            const audioTitleEl = document.getElementById('rosary-audio-title');
+            const ytLinkEl = document.getElementById('rosary-youtube-link');
+            const iframeEl = document.getElementById('rosary-audio-iframe');
+            if (audioTitleEl) audioTitleEl.textContent = data.audioTitle;
+            if (ytLinkEl) ytLinkEl.href = `https://www.youtube.com/watch?v=${data.youtubeId}`;
+            if (iframeEl && loadedRosaryVideoId !== data.youtubeId) {
+                loadedRosaryVideoId = data.youtubeId;
+                iframeEl.src = `https://www.youtube.com/embed/${data.youtubeId}?rel=0`;
             }
 
-            const massHour = nextMass.getHours();
-            const hour12 = massHour > 12 ? `${massHour - 12}:00 PM` : `${massHour}:00 AM`;
-            const isTodayMass = nextMass.getDate() === now.getDate();
-            labelEl.textContent = `${isTodayMass ? 'Hoy' : 'Mañana'} a las ${hour12}`;
+            const voiceBtn = document.getElementById('rosary-voice-btn');
+            if (voiceBtn) voiceBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i><span>Escuchar Meditación</span>';
 
-            const diffMs = nextMass - now;
-            const hrs = Math.floor(diffMs / 3600000);
-            const mins = Math.floor((diffMs % 3600000) / 60000);
-            countEl.textContent = `Faltan ${hrs} h y ${mins} min para la celebración`;
+            const listEl = document.getElementById('rosary-mysteries-list');
+            listEl.innerHTML = '';
+            data.mysteries.forEach((m, idx) => {
+                const active = idx === currentMysteryIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectRosaryMystery(idx);
+                btn.className = `w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3 ${
+                    active
+                        ? 'bg-parish-burgundy text-white border-parish-gold shadow-md'
+                        : 'bg-white text-stone-800 border-stone-200 hover:border-parish-gold/60'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 ${
+                        active ? 'bg-parish-gold text-parish-darkBurgundy' : 'bg-stone-100 text-parish-burgundy'
+                    }">${idx + 1}</span>
+                    <span class="text-xs sm:text-sm font-bold leading-snug">${m.name}</span>
+                `;
+                listEl.appendChild(btn);
+            });
+
+            const activeMystery = data.mysteries[currentMysteryIdx];
+            document.getElementById('rosary-mystery-num').textContent = `${currentMysteryIdx + 1}º Misterio`;
+            document.getElementById('rosary-mystery-name').textContent = activeMystery.name;
+            document.getElementById('rosary-mystery-meditation').textContent = activeMystery.meditation;
+            document.getElementById('rosary-mystery-fruit').textContent = activeMystery.fruit;
+            renderRosaryBeads();
         }
 
         // Initialize All Components
         renderDailyGospel();
+        renderRosary();
         initNovena();
         renderCalendar();
         loadTrackUI();
@@ -2870,6 +3322,10 @@
             const currentKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
             if (currentKey !== lastRenderedDayKey) {
                 renderDailyGospel();
+                currentRosaryType = getTodayRosaryType();
+                currentMysteryIdx = 0;
+                currentBeadCount = 0;
+                renderRosary();
                 renderCalendar();
                 renderCandles();
             }
